@@ -6,6 +6,7 @@
 
 ## Links Principais
 - **Site Oficial:** https://duzzsystem.com.br
+- **Catálogo Online & Site Integrado ao WhatsApp (Duzz Store):** https://duzzsystem.com.br/catalogo.html
 - **Testar Grátis (Até 30 Dias):** https://app.duzzsystem.com.br/onboarding
 - **Entrar no Sistema:** https://app.duzzsystem.com.br
 - **Documentação Completa:** https://duzzsystem.com.br/llms-full.txt
