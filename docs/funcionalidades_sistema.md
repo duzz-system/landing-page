@@ -53,6 +53,17 @@ O coração operacional do sistema, projetado para alta velocidade de atendiment
 - **Gestão de Notas Promissórias ("Venda Fiada" / Crediário Próprio):**
   - Segmentação do comportamento de pagamento do cliente: visualização de parcelas quitadas, valores pendentes e atrasos.
   - Baixa de parcelas individuais via **Vendas > Pesquisar** (`/home/vendas/pesquisar`) ou quitação consolidada da fatura do cliente em **Clientes > Pesquisar** (`/home/clientes/pesquisar`).
+- **Cadastro Inteligente de Promoções com Auditoria Preditiva de Margem (`PromotionMarginTable` & `marginUtils`):**
+  - **Simulador Preditivo em Tempo Real (Margin Preview):** Ao cadastrar ou editar uma promoção (por produtos específicos, categorias completas, serviços ou cupons públicos), o sistema projeta instantaneamente o impacto exato na margem de cada produto antes da gravação.
+  - **Painel de Indicadores de Saúde Financeira da Campanha:**
+    - *Margem Média Original vs. Nova Margem e Delta Médio:* Exibe o impacto consolidado da redução percentual de margem (ex.: de 48% para 31%, delta de -17%).
+    - *🔴 Alerta de Prejuízo (`lossCount`):* Identifica produtos cujo preço promocional final fica abaixo do custo de aquisição (CMV). Impede que o lojista realize "vendas no escuro" com prejuízo unitário direto.
+    - *🟡 Alerta de Margem Crítica (`warningCount`):* Destaca itens que mantêm rentabilidade positiva, porém abaixo da margem mínima de segurança estipulada para a operação.
+    - *🟢 Produtos Saudáveis (`healthyCount`):* Total de itens que absorvem o desconto mantendo rentabilidade segura e sustentável.
+  - **Dedução Real das Taxas de Meios de Pagamento:**
+    - O simulador permite associar a promoção a métodos de pagamento específicos (ex.: somente Pix, Débito ou Cartão de Crédito) e deduz automaticamente as taxas administrativas contratuais das adquirentes (`paymentFeeStats` - taxa percentual `%` e taxa fixa `R$`), apurando a margem líquida real e o lucro em reais que efetivamente sobra no caixa.
+  - **Gatilhos e Travas de Ativação:** Desconto percentual (`%`) ou valor fixo (`R$`), teto máximo de desconto (`maxDiscount`), quantidade mínima no carrinho (`minQuantity`), valor mínimo de pedido (`minValue`) e direcionamento por perfil RFM de clientes (`customerProfile`).
+  - **Governança da duxIA Comercial (`create_promotion`):** Propostas automáticas de promoção da IA avaliam custos unitários e travas de segurança para nunca queimar estoque com margem negativa.
 
 ---
 
@@ -139,6 +150,19 @@ Controle rígido sobre o lastro financeiro, custos operacionais e conciliação 
 - **Separação Rigorosa: Comissão vs. Pró-Labore / Retiradas de Sócios:**
   - *Comissão (Vendedores, Parceiros e Sócios):* É **Custo Operacional (OPEX / Despesa Comercial Variável)** (`referenceTable = 5`), quitada via `pay_expense`. Reduz a Margem Operacional da DRE.
   - *Pró-Labore / Distribuição de Lucros:* É **Retirada dos Sócios** (`referenceTable = 10`), quitada via `withdraw_profit`. Deduzida após a Margem Operacional para apurar a Sobra Livre de Caixa.
+- **Painel Gerencial e Raio-X de Métodos de Pagamento (`/payments/methods/overview` e `PaymentMethodsManager.js`):**
+  - **Análise Consolidada por Período Flexível:** Visão analítica estruturada com atalhos para *Hoje, Últimos 7 Dias, Últimos 30 Dias, Mês Atual* ou seleção de intervalo customizado de datas com validação rigorosa de período.
+  - **Métricas Analíticas Calculadas por Método:**
+    - *Faturamento Bruto por Forma de Pagamento (`grossValue`):* Total financeiro transacionado na modalidade.
+    - *Custo Total de Taxas da Operadora (`tax_val`):* Desconto de adquirente calculando `(Valor Bruto * Taxa%) + (Volume de Transações * Taxa Fixa R$)`.
+    - *Faturamento Líquido Real Depositado (`net_val`):* Montante real que efetivamente entra nas contas bancárias ou caixas após dedução contratual das adquirentes.
+    - *Volume de Transações (`txCount`) e Ticket Médio (`avg_ticket`):* Quantidade de passagens no caixa e valor médio gasto pelos clientes naquela modalidade.
+    - *Participação Percentual no Faturamento Total (`share %`):* Grau de dependência ou representatividade de cada método sobre a receita total do negócio.
+  - **Simulador de Impacto e Estratégia de Margem:**
+    - Permite ao gestor diagnosticar exatamente quanto dinheiro a empresa perde mensalmente em taxas de maquininhas, subsidiando a criação de campanhas de incentivo ao Pix ou dinheiro.
+  - **Ativação/Inativação Ágil (`is_active`):** Habilitação ou desativação de métodos com 1 clique direto no painel, refletindo em tempo real nos caixas do PDV e na loja virtual.
+  - **Auditoria de Governança (`last_update_by`):** Rastreabilidade vinculada a `users.id` para auditar qual operador ou administrador alterou taxas, contas destino ou regras do método, registrando data e hora.
+  - **Ações Estruturadas via duxIA no Chat:** Criação (`create_payment_method`) e parametrização (`edit_payment_method`) de regras financeiras de pagamento diretamente pela conversa com a inteligência artificial.
 
 ---
 
@@ -185,15 +209,39 @@ Visão panorâmica em tempo real da saúde financeira e da rentabilidade real da
 ## 7. Inteligência Artificial duxIA: Agentes Especialistas e Ações de 1 Clique
 A duxIA atua sob a filosofia **Action-First & Data-First**: analisa proativamente os dados da empresa e propõe **operações estruturadas prontas para execução imediata no chat via Cards de Decisão**.
 
-### 7.1. Os 6 Agentes Especialistas da duxIA
-1. **duxIA Financeiro:** Governança do fluxo de caixa, quitação de despesas e contas a pagar, controle de retiradas de sócios, cadastramento de custos recorrentes, sangrias entre caixas e planejamento financeiro semanal com metas de vendas baseadas no ticket médio.
-2. **duxIA Estoque:** Gestão de suprimentos, cobertura de dias, compras semanais por fornecedor com cópia de lista em 1 clique para WhatsApp (`copy_shopping_list`), entradas de estoque com custo médio ponderado e padronização de produtos duplicados.
-3. **duxIA Comercial:** Estratégias de queima de estoque parado via promoções preservando a margem sobre o custo e criação de KITS/Combos sinérgicos com IA cruzando produtos locomotivas (Curva A) com itens de apoio (Curva C).
-4. **duxIA Catálogo:** Sanitização do catálogo em lote para migração de produtos das categorias gerais para categorias temáticas profissionais, sugestão de descrições comerciais de alta conversão e configuração de links e temas.
-5. **duxIA Clientes & Retenção:** Análise RFM, detecção preditiva de risco de churn (+45 dias sem compras), criação de perfis de retenção e scores individuais com mensagens de reativação para WhatsApp.
-6. **duxIA Geral:** Consultoria executiva holística sobre DRE, orientação de navegação no sistema e consultas estatísticas seguras via schema sem comandos destrutivos.
+### 7.1. Os Agentes Especialistas da duxIA
+A duxIA opera através de canais dedicados por área funcional da empresa, cada um com instruções de governança e prompts especializados:
+1. **duxIA Financeiro (CFO & Analista de Caixa):** Governança do fluxo de caixa, quitação de despesas e contas a pagar (`pay_bill`, `pay_expense`), controle de retiradas de sócios (`withdraw_profit`), cadastramento de custos recorrentes (`create_cost`), sangrias entre caixas (`add_sangria`) e planejamento financeiro semanal com metas de vendas baseadas no ticket médio.
+2. **duxIA Estoque (Gerente de Compras & Suprimentos):** Gestão de suprimentos, cobertura de dias, compras semanais por fornecedor com cópia de lista em 1 clique para WhatsApp (`copy_shopping_list`), entradas de reposição com custo médio ponderado (`add_stock`), ajustes auditados de inventário (`stock_adjust`) e padronização de produtos duplicados (`standardize_product_name`).
+3. **duxIA Operação (Frente de Caixa, Comandas & Atendimento):** Gestão da rotina diária do balcão, acompanhamento de sessões de atendimento abertas, fechamento de comandas esquecidas (`close_stale_comanda`), baixa de vendas a prazo/fiados pendentes (`pay_sale`) e conferência de fluxo operacional.
+4. **duxIA Comercial (Vendas & Queima de Estoque):** Estratégias de queima de estoque parado via promoções inteligentes com proteção de margem sobre o custo (`create_promotion`) e criação de KITS/Combos sinérgicos com IA cruzando produtos locomotivas (Curva A) com itens de apoio ou baixo giro (Curva C).
+5. **duxIA Catálogo (Organização & Vitrine Virtual):** Sanitização do catálogo em lote para migração de produtos das categorias gerais para categorias temáticas profissionais (`create_category`, `batch_categorize`), geração de copywriting comercial persuasivo para os produtos e configuração de links e identidade visual.
+6. **duxIA Clientes & Retenção (CRM & Anti-Churn):** Análise RFM de recência, frequência e valor, detecção preditiva de clientes com risco de churn (+45 dias sem compras), criação de perfis de retenção (`create_customer_profile`) e scores individuais com mensagens de reativação para WhatsApp.
+7. **duxIA Pré-Vendas & Onboarding:** Agente consultivo baseado em base de conhecimento (wiki) interna para tirar dúvidas de novos usuários sobre o sistema, apresentar os planos disponíveis, orientar primeiros cadastros e acelerar a implantação.
+8. **duxIA Geral (Consultoria Holística):** Diagnóstico executivo sobre DRE e indicadores de rentabilidade, orientação de navegação no sistema e consultas estatísticas seguras via schema sem comandos destrutivos.
 
-### 7.2. Catálogo Oficial de Ações Executáveis (22+ Ações Estruturadas)
+### 7.2. Agentes de Tarefa Específica e Inteligência Visual (`duxia/agents.py`)
+Módulos autônomos acionados sob demanda para geração de conteúdo e diagnóstico analítico:
+- **Gerador de Descrições Comerciais de Produtos com IA (`run_product_description_generator`):** Criação de copywriting persuasivo focado em conversão para os itens do catálogo Duzz Store a partir de fotos, nome e categoria, destacando benefícios, diferenciais e modo de uso.
+- **Gerador de Paleta de Cores e Identidade Visual (`run_brand_palette_generator`):** Extração inteligente das cores primárias e secundárias diretamente do logotipo ou banner enviado pelo lojista, gerando a paleta de cores harmonizada para personalizar a vitrine `sualoja.duzz.store`.
+- **Diagnóstico Preditivo e Score de Clientes com IA (`run_customer_analysis`):** Avaliação profunda do perfil de compras do cliente (ticket médio, total de compras, histórico de pontualidade, dias de recência e intervalo médio de pagamento), gerando um diagnóstico com score e sugestão de ação de relacionamento.
+
+### 7.3. Motor de Disparo Proativo em Segundo Plano (`duxia/proactive.py`)
+Rotinas automatizadas executadas periodicamente para monitorar a base de dados da empresa e gerar **Cards de Decisão proativos** dentro do canal do especialista correspondente, sem necessidade de consulta manual do lojista:
+- `check_and_dispatch_due_bills`: Detecta contas a pagar próximas do vencimento ou atrasadas, gerando proposta de liquidação imediata em 1 clique (`pay_bill`) para o duxIA Financeiro.
+- `check_and_dispatch_stock_alerts`: Identifica itens com estoque crítico ou prestes a romper, gerando alerta de reposição e lista de compras formatada no duxIA Estoque.
+- `check_and_dispatch_similar_products_standardization`: Varre o catálogo e identifica produtos cadastrados com nomes semelhantes (similaridade >= 94%), propondo padronização automática com preservação de estoque (`standardize_product_name`).
+- `check_and_dispatch_stagnant_stock_promotion`: Localiza itens de Curva C sem movimentação de vendas recente e propõe promoção calculada protegendo a margem no duxIA Comercial.
+- `check_and_dispatch_stagnant_stock_kit`: Analisa sinergia entre produtos da Curva A e itens parados da Curva C, gerando kits promocionais prontos para venda no balcão e no catálogo.
+- `check_and_dispatch_category_sanitization`: Identifica produtos alocados em categorias genéricas (ex.: "Geral", "Outros") e propõe categorização temática inteligente em lote (`batch_categorize`) no duxIA Catálogo.
+- `check_and_dispatch_customer_retention`: Localiza clientes habituais que não compram há mais de 45 dias e monta mensagem personalizada de resgate para envio via WhatsApp no duxIA Clientes.
+- `check_and_dispatch_stale_comandas`: Mapeia comandas e atendimentos abertos há dias no balcão e gera proposta para encerramento formal com baixa do estoque (`close_stale_comanda`) no duxIA Operação.
+
+### 7.4. Mecanismo de Auto-Handoff, Roteamento e Sessões
+- **Auto-Handoff e Roteamento Contextual:** Quando o usuário conversa no canal Geral sobre uma pauta específica (ou uma proposta de ação é formulada), a duxIA identifica o domínio (`target_specialist`) e orienta a transição para o canal do especialista apropriado com o contexto pré-carregado.
+- **Persistência de Sessões e Não-Lidos:** Cada especialista possui histórico isolado (`chatbot_sessions`), com persistência de estado e controle de leitura (`mark_specialist_as_read`).
+
+### 7.5. Catálogo Oficial de Ações Executáveis (22+ Ações Estruturadas)
 
 | Categoria | Ação Estruturada | O que Realiza no Sistema |
 | :--- | :--- | :--- |
@@ -219,7 +267,7 @@ A duxIA atua sob a filosofia **Action-First & Data-First**: analisa proativament
 | **Financeiro** | `create_payment_method` | Cria meio de pagamento configurando taxa (% e R$), sangria automática e baixa de taxa |
 | **Financeiro** | `edit_payment_method` | Edita taxas, gatilhos de sangria (`ON_ENTRY`/`ON_CLOSE`) e status de meio existente |
 
-### 7.3. Diretrizes de Governança da duxIA
+### 7.6. Diretrizes de Governança da duxIA
 - **Encadeamento Multi-Etapas (`auto_continue: true`):** Quando a necessidade do usuário requer múltiplos passos (ex.: criar categoria antes de salvar o produto; criar perfil antes de lançar a promoção), a duxIA encadeia a próxima ação automaticamente após a aprovação da anterior, sem amnésia de dados.
 - **Cards com Confirmação Crítica (`critical: true`):** Operações irreversíveis (ajustes manuais de caixa/estoque, renomeação de itens ou retiradas de lucro) exigem confirmação reforçada no chat.
 - **Painel de Insights Inteligentes na Home (`/home`):** Diagnósticos visuais prioritários no topo do dashboard (retiradas acima do lucro, efeito tesoura, risco de fiado, faturamento abaixo da meta e rupturas na Curva ABC) com botões de 1 clique para navegar à tela do ERP ou abrir o canal especialista com prompt contextualizado pré-montado.

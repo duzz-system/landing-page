@@ -61,6 +61,18 @@
 
 ---
 
+### 8. Guias Estratégicos & Artigos do Blog Duzz
+- **Precificação Passo a Passo (Metodologia SEBRAE):** https://duzzsystem.com.br/blog/como-precificar-produtos-metodologia-sebrae.html
+- **Como Montar Promoções Sem Prejuízo & Análise de Margens:** https://duzzsystem.com.br/blog/como-criar-promocoes-analise-de-margem.html
+- **Controle de Taxas de Maquininha de Cartão:** https://duzzsystem.com.br/blog/como-controlar-taxas-de-maquininha-cartao.html
+- **Entrada de Estoque por XML de NFe (Importação Automática):** https://duzzsystem.com.br/blog/entrada-de-estoque-por-xml-nota-fiscal.html
+- **Venda a Granel, Doses e Fracionamento de Estoque:** https://duzzsystem.com.br/blog/venda-a-granel-fracionamento-controle-estoque.html
+- **Curva ABC na Gestão de Estoque:** https://duzzsystem.com.br/blog/curva-abc-gestao-de-estoque.html
+- **Markup vs. Margem de Lucro:** https://duzzsystem.com.br/blog/markup-vs-margem-de-lucro.html
+- **Fechamento de Caixa Sem Divergências:** https://duzzsystem.com.br/blog/como-fazer-fechamento-de-caixa.html
+
+---
+
 ## Segmentos e Nichos Atendidos
 - **Gastronomia:** Bares, restaurantes, lanchonetes, food trucks (comandas, App Garçom, divisão de conta).
 - **Beleza & Estética:** Salões de beleza, barbearias, clínicas de estética, pet shops (agendamentos, comissões, insumos).

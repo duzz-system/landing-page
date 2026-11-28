@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrada de Estoque por XML de Nota Fiscal (NFe) | Blog Duzz</title>
+    <link rel="shortcut icon" href="../icons/logo_com_fundo.png">
+    <link rel="canonical" href="https://duzzsystem.com.br/blog/entrada-de-estoque-por-xml-nota-fiscal.html">
+    <meta name="description"
+        content="Diga adeus à digitação manual de notas de compras. Aprenda a importar o XML da NFe, desmembrar fardos e atualizar custos e estoque instantaneamente.">
+    <meta name="keywords"
+        content="importar xml nota fiscal estoque, entrada de estoque por xml nfe, cadastrar produtos por xml nfe, importar nota fiscal fornecedor sistema, entrada de compras xml sem digitacao, custo medio ponderado xml nfe">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0056b3">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://duzzsystem.com.br/blog/entrada-de-estoque-por-xml-nota-fiscal.html">
+    <meta property="og:title" content="Entrada de Estoque por XML de Nota Fiscal: Como Cadastrar Produtos em 1 Minuto">
+    <meta property="og:description"
+        content="Aprenda como a importação de XML de NFe elimina horas de digitação manual, fraciona fardos e atualiza o estoque e catálogo em segundos.">
+    <meta property="og:image" content="https://duzzsystem.com.br/icons/logo_com_fundo.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Entrada de Estoque por XML de Nota Fiscal: Como Cadastrar Produtos em 1 Minuto">
+    <meta property="twitter:description"
+        content="Aprenda como a importação de XML de NFe elimina horas de digitação manual, fraciona fardos e atualiza o estoque e catálogo em segundos.">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Entrada de Estoque por XML de Nota Fiscal: Como Cadastrar Produtos em 1 Minuto",
+      "image": "https://duzzsystem.com.br/icons/logo_com_fundo.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Equipe Duzz System"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Duzz System",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://duzzsystem.com.br/icons/logo_sem_fundo.png"
+        }
+      },
+      "datePublished": "2026-11-28",
+      "description": "Guia prático para importar arquivos XML de notas fiscais de fornecedores, calculando custos e abastecendo o estoque no comércio."
+    }
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased bg-slate-50 text-slate-800">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 w-full z-40 glass-effect border-b border-gray-100">
+        <div class="container mx-auto px-4 lg:px-6 py-3.5 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-2">
+                <img src="../icons/logo_sem_fundo.png" alt="Duzz System" class="h-9 w-auto">
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="index.html" class="text-sm font-bold text-blue-700 hover:text-blue-900 flex items-center gap-1">
+                    <i class="bi bi-arrow-left"></i> Voltar ao Blog
+                </a>
+                <a href="https://app.duzzsystem.com.br/onboarding" target="_blank"
+                    class="bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition shadow-sm">
+                    Testar Grátis
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container mx-auto px-4 lg:px-6 py-12 max-w-4xl">
+        
+        <!-- BREADCRUMB -->
+        <nav class="text-xs text-slate-500 mb-6 flex items-center gap-2">
+            <a href="../index.html" class="hover:underline">Home</a>
+            <span>/</span>
+            <a href="index.html" class="hover:underline">Blog</a>
+            <span>/</span>
+            <span class="text-slate-800 font-semibold">Entrada por XML NFe</span>
+        </nav>
+
+        <!-- HEADER ARTIGO -->
+        <header class="mb-10 text-left">
+            <div class="inline-flex items-center gap-1.5 bg-blue-100 text-blue-900 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                <span>📦 Gestão de Estoque & Compras</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 leading-tight mb-4">
+                Entrada de Estoque por XML de Nota Fiscal: Como Cadastrar Produtos em 1 Minuto
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+                Chega de passar horas digitando códigos, descrições, custos e unidades de notas de compras. Descubra como a importação de XML automatiza o reabastecimento do seu comércio.
+            </p>
+            <div class="flex items-center gap-4 mt-6 text-xs text-slate-500 border-t border-slate-200 pt-4">
+                <span><i class="bi bi-clock"></i> 6 min de leitura</span>
+                <span>•</span>
+                <span>Atualizado em 28 de Novembro de 2026</span>
+                <span>•</span>
+                <span>Por Equipe Duzz</span>
+            </div>
+        </header>
+
+        <!-- CORPO DO TEXTO -->
+        <article class="prose prose-slate max-w-none text-slate-700 leading-relaxed text-sm sm:text-base space-y-6">
+
+            <p>
+                A cena é comum na rotina de quem gerencia uma loja, supermercado, oficina ou distribuidora: o caminhão do fornecedor estaciona, descarrega dezenas de caixas com centenas de itens diferentes e entrega o DANFE de papel com a nota fiscal.
+            </p>
+            <p>
+                Para muitos comerciantes, começa ali o pesadelo da <strong>digitação manual</strong>: abrir o sistema, procurar produto por produto, digitar código de barras, nome, preço de custo, frete, alíquota e calcular na calculadora quanto vender cada unidade. Esse processo consome de <strong>3 a 5 horas preciosas</strong> de trabalho por semana — tempo que deveria ser dedicado a vender e atender clientes.
+            </p>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-10 mb-4">O que é o Arquivo XML da NFe e Por Que Ele é Fundamental?</h2>
+            <p>
+                O <strong>XML da Nota Fiscal Eletrônica (NFe)</strong> é o arquivo digital padronizado pela Receita Federal que contém absolutamente todas as informações fiscais e comerciais da transação:
+            </p>
+            <ul class="list-disc pl-6 space-y-1.5 text-sm">
+                <li>Dados cadastrais completos do fornecedor (CNPJ, Razão Social, Contato).</li>
+                <li>Lista completa de itens com descrição exata, código EAN (código de barras) e NCM.</li>
+                <li>Unidade comercial de faturamento (caixa, fardo, pacote, quilo, unidade).</li>
+                <li>Valores unitários de custo, frete rateado, IPI e impostos destacados.</li>
+            </ul>
+            <p>
+                Em vez de redigitar tudo manualmente, um sistema comercial moderno lê esse arquivo diretamente e preenche o banco de dados em segundos.
+            </p>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-10 mb-4">O Grande Desafio: Comprar em Fardo/Caixa e Vender em Unidades</h2>
+            <p>
+                Um dos maiores gargalos na entrada de notas fiscais está no <strong>fracionamento de embalagens</strong>. Se a nota fiscal do fornecedor marca <em>"10 CX de Refrigerante"</em> (cada caixa com 12 latinhas):
+            </p>
+            <ul class="list-disc pl-6 space-y-1.5 text-sm">
+                <li>Se o sistema der entrada em 10 unidades, o estoque registrará que você só tem 10 latinhas para vender.</li>
+                <li>Se o operador calcular de cabeça para lançar 120 latas, o custo unitário precisa ser dividido por 12, gerando alto risco de erro humano.</li>
+            </ul>
+
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-5 rounded-r-2xl my-6 not-prose">
+                <h4 class="font-bold text-blue-950 text-base mb-1">A Solução do Duzz System: 3 Modos de Entrada Inteligente</h4>
+                <p class="text-xs sm:text-sm text-blue-900 leading-relaxed mb-3">
+                    Ao importar o XML no Duzz Commercial, o sistema identifica caixas e fardos e oferece 3 opções em 1 clique:
+                </p>
+                <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                    <p>1. <strong>Só Fração (Unidades):</strong> Converte automaticamente a caixa em unidades filhas (ex.: 10 cx x 12 = 120 latas) e divide o custo proporcionalmente.</p>
+                    <p>2. <strong>Caixa + Unidades Avulsas (Venda Combinada):</strong> Cadastra a embalagem fechada (para quem compra a caixa) e as unidades avulsas (latinhas/peças), com baixa automática no estoque principal a cada venda.</p>
+                    <p>3. <strong>Fechado:</strong> Mantém a unidade original da nota (ideal para matérias-primas industriais ou produtos vendidos exclusivamente em fardo).</p>
+                </div>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-10 mb-4">Passo a Passo: Como Dar Entrada por XML no Duzz System</h2>
+            <ol class="space-y-4 list-decimal pl-6 text-sm">
+                <li>
+                    <strong>Receba ou Baixe o XML:</strong> O arquivo `.xml` da NFe é enviado automaticamente pelo seu fornecedor por e-mail ou pode ser baixado no portal da SEFAZ com seu certificado digital.
+                </li>
+                <li>
+                    <strong>Arraste o Arquivo no Sistema:</strong> No Duzz, navegue até <strong>Estoque &gt; Importar XML</strong> e solte o arquivo na tela.
+                </li>
+                <li>
+                    <strong>Conciliação Inteligente de Itens:</strong> O sistema compara os itens da nota com o seu cadastro atual:
+                    <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600 text-xs sm:text-sm">
+                        <li><em>Produto já existente?</em> O sistema apenas adiciona a nova quantidade e recalcula automaticamente o <strong>Custo Médio Ponderado</strong>.</li>
+                        <li><em>Produto novo?</em> Cadastra a mercadoria com código de barras, NCM e descrição em 1 clique.</li>
+                    </ul>
+                </li>
+                <li>
+                    <strong>Aplicação de Markup e Preço de Venda:</strong> Você define a margem de lucro desejada ou usa a calculadora de markup do sistema para aprovar os preços finais de venda.
+                </li>
+                <li>
+                    <strong>Gravação e Abastecimento Geral:</strong> Ao finalizar, o estoque físico do PDV e a vitrine virtual do <strong>Duzz Store</strong> são atualizados instantaneamente.
+                </li>
+            </ol>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-10 mb-4">O que é o Custo Médio Ponderado e Por Que Ele Protege seu Lucro?</h2>
+            <p>
+                Imagine que você tinha <strong>10 unidades</strong> de um produto em estoque compradas por <strong>R$ 20,00</strong> cada. Na nova nota fiscal, você comprou mais <strong>20 unidades</strong> do mesmo item, mas o preço subiu para <strong>R$ 26,00</strong>.
+            </p>
+            <p>
+                Se o seu sistema ignorar o estoque antigo ou adotar o custo errado, seu DRE e seus relatórios de lucro ficarão distorcidos. O Duzz calcula automaticamente a média ponderada:
+            </p>
+            <div class="bg-slate-50 border-2 border-slate-200 p-5 rounded-2xl my-4 not-prose">
+                <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center gap-2">
+                    <i class="bi bi-calculator text-blue-600"></i> Cálculo do Custo Médio Ponderado:
+                </h4>
+                <div class="bg-white p-4 rounded-xl border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold mb-2">
+                    [(10 unidades × R$ 20,00) + (20 unidades × R$ 26,00)] ÷ 30 unidades = <span class="text-emerald-700 font-extrabold text-base">R$ 24,00 por unidade</span>
+                </div>
+                <p class="text-xs text-slate-600">
+                    Dessa forma, o custo unitário do seu estoque reflete com exatidão a média real do capital investido na compra dos produtos.
+                </p>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-10 mb-4">Sincronização Imediata com o Catálogo Online no WhatsApp</h2>
+            <p>
+                Assim que você confirma a entrada do XML, as novas mercadorias ficam imediatamente visíveis no seu catálogo próprio (<code class="bg-slate-100 px-1 py-0.5 rounded text-xs font-mono">sualoja.duzz.store</code>).
+            </p>
+            <p>
+                Seus clientes no WhatsApp e redes sociais já podem visualizar fotos, variações e preços atualizados em tempo real, sem necessidade de refazer publicações ou atualizar tabelas em PDF.
+            </p>
+
+            <!-- CTA FINAL -->
+            <div class="bg-gradient-to-r from-blue-700 to-indigo-900 text-white p-8 rounded-3xl my-10 not-prose shadow-xl text-center">
+                <span class="text-xs font-bold text-blue-200 bg-white/20 px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-3">
+                    Estoque Automatizado
+                </span>
+                <h3 class="text-2xl sm:text-3xl font-black mb-3">Pare de Digitar Notas Fiscais Manualmente</h3>
+                <p class="text-xs sm:text-sm text-blue-100 max-w-xl mx-auto mb-6 leading-relaxed">
+                    Importe XMLs de compras em 1 clique, automatize fracionamentos de fardos e abasteça seu PDV e catálogo online sem esforço com o Duzz Commercial.
+                </p>
+                <a href="https://app.duzzsystem.com.br/onboarding" target="_blank"
+                    class="bg-white text-blue-900 hover:bg-blue-50 font-extrabold text-sm px-8 py-4 rounded-xl transition shadow-lg inline-flex items-center gap-2">
+                    <span>COMEÇAR TESTE GRÁTIS DE 15 DIAS</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-950 border-t border-gray-800 text-gray-400 py-10 text-xs text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2026 Duzz System. Todos os direitos reservados. Focado em fazer pequenos negócios lucrarem de verdade.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

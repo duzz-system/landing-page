@@ -128,6 +128,28 @@ Conjunto de utilitários 100% gratuitos disponíveis publicamente no portal Duzz
 
 ---
 
+---
+
+## 10. Guias Estratégicos e Artigos Recomendados do Blog
+
+1. **Precificação no Comércio com a Metodologia SEBRAE:**
+   - URL: https://duzzsystem.com.br/blog/como-precificar-produtos-metodologia-sebrae.html
+   - Conteúdo: Guia aprofundado com fórmulas de Custo Fixo %, Custo Variável %, Margem de Contribuição, Índice Divisor e cálculo de Ponto de Equilíbrio.
+2. **Promoções Sem Prejuízo & Análise de Margens Reais:**
+   - URL: https://duzzsystem.com.br/blog/como-criar-promocoes-analise-de-margem.html
+   - Conteúdo: Como calcular margens pós-desconto, evitar armadilhas de markup e utilizar o módulo de promoções inteligentes com auditoria preditiva.
+3. **Controle de Taxas de Maquininha de Cartão:**
+   - URL: https://duzzsystem.com.br/blog/como-controlar-taxas-de-maquininha-cartao.html
+   - Conteúdo: Configuração de taxas mistas (% + R$ fixo), impacto das antecipações e conciliação financeira do Duzz System.
+4. **Entrada de Estoque por XML de NFe em 1 Minuto:**
+   - URL: https://duzzsystem.com.br/blog/entrada-de-estoque-por-xml-nota-fiscal.html
+   - Conteúdo: Importação de XML sem burocracia, desmembramento inteligente em 3 modos (Fração, Caixa+Filhos, Fechado) e rateio automático de custos.
+5. **Venda a Granel, Doses e Fracionamento Pai-Filho:**
+   - URL: https://duzzsystem.com.br/blog/venda-a-granel-fracionamento-controle-estoque.html
+   - Conteúdo: Controle de estoque fracionado sem furos para bares, lanchonetes e mercearias.
+
+---
+
 ## Informações de Contato e Links Oficiais
 
 - **Website Oficial:** https://duzzsystem.com.br

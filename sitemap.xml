@@ -109,12 +109,6 @@
        <priority>0.8</priority>
     </url>
     <url>
-       <loc>https://duzzsystem.com.br/blog/faq-gestao-comercial-e-duzz.html</loc>
-       <lastmod>2026-03-15</lastmod>
-       <changefreq>monthly</changefreq>
-       <priority>0.8</priority>
-    </url>
-    <url>
        <loc>https://duzzsystem.com.br/blog/como-usar-ia-na-gestao-do-comercio-duxia.html</loc>
        <lastmod>2026-03-17</lastmod>
        <changefreq>monthly</changefreq>
@@ -150,4 +144,34 @@
        <changefreq>monthly</changefreq>
        <priority>0.8</priority>
     </url>
+   <url>
+      <loc>https://duzzsystem.com.br/blog/venda-a-granel-fracionamento-controle-estoque.html</loc>
+      <lastmod>2026-11-28</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://duzzsystem.com.br/blog/como-precificar-produtos-metodologia-sebrae.html</loc>
+      <lastmod>2026-11-28</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://duzzsystem.com.br/blog/como-criar-promocoes-analise-de-margem.html</loc>
+      <lastmod>2026-11-28</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://duzzsystem.com.br/blog/como-controlar-taxas-de-maquininha-cartao.html</loc>
+      <lastmod>2026-11-28</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
+   <url>
+      <loc>https://duzzsystem.com.br/blog/entrada-de-estoque-por-xml-nota-fiscal.html</loc>
+      <lastmod>2026-11-28</lastmod>
+      <changefreq>monthly</changefreq>
+      <priority>0.8</priority>
+   </url>
 </urlset>
