@@ -145,7 +145,7 @@
     <nav class="fixed w-full z-50 glass-effect border-b border-gray-100 transition-all duration-300">
         <div class="container mx-auto px-4 lg:px-8 py-3.5">
             <div class="flex justify-between items-center">
-                <a href="index.html" class="flex items-center gap-3">
+                <a href="/" class="flex items-center gap-3">
                     <img src="icons/logo_sem_fundo.png" alt="Logotipo Duzz System" class="h-9 w-auto">
                     <span
                         class="hidden sm:inline-block bg-blue-100 text-brand-blue text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-blue-200">
@@ -163,7 +163,7 @@
                     <a href="#faq" class="hidden md:inline-block text-xs font-bold text-gray-600 hover:text-brand-blue transition">
                         Dúvidas
                     </a>
-                    <a href="index.html" class="text-xs font-semibold text-gray-500 hover:text-gray-900 transition flex items-center gap-1">
+                    <a href="/" class="text-xs font-semibold text-gray-500 hover:text-gray-900 transition flex items-center gap-1">
                         <i class="bi bi-arrow-left"></i> Home
                     </a>
                     <a href="https://wa.me/5538998588893?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20ser%20um%20revendedor%20Duzz!"
@@ -254,14 +254,14 @@
                             <!-- Pricing Highlights -->
                             <div class="grid grid-cols-2 gap-4 my-6">
                                 <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-center">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-700 block mb-1">Revenda Inicial</span>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-gray-700 block mb-1">Revenda Start</span>
                                     <div class="text-2xl font-black text-gray-900">R$ 29,94</div>
                                     <span class="text-[11px] text-gray-500 font-medium">/mês (Site: R$ 49,90)</span>
                                 </div>
                                 <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 text-center">
                                     <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 block mb-1">Revenda Essencial</span>
-                                    <div class="text-2xl font-black text-brand-blue">R$ 41,94</div>
-                                    <span class="text-[11px] text-gray-500 font-medium">/mês (Site: R$ 69,90)</span>
+                                    <div class="text-2xl font-black text-brand-blue">R$ 47,94</div>
+                                    <span class="text-[11px] text-gray-500 font-medium">/mês (Site: R$ 79,90)</span>
                                 </div>
                             </div>
 
@@ -272,7 +272,7 @@
                                 </div>
                                 <div class="flex items-center justify-between p-2.5 bg-emerald-50 text-emerald-900 rounded-xl font-semibold border border-emerald-100">
                                     <span>Sua Margem Líquida por Licença:</span>
-                                    <span class="font-black text-emerald-700">R$ 19,96 a R$ 62,91/mês</span>
+                                    <span class="font-black text-emerald-700">R$ 19,96 a R$ 71,91/mês</span>
                                 </div>
                             </div>
 
@@ -319,15 +319,15 @@
                                 <div class="grid grid-cols-2 gap-2.5">
                                     <button type="button" onclick="setCalculatorPlan('inicial')" id="btn-plan-inicial"
                                         class="p-3 rounded-xl text-left border-2 border-gray-200 bg-white hover:border-gray-300 transition cursor-pointer">
-                                        <span class="text-xs font-bold text-gray-900 block">Plano Inicial</span>
+                                        <span class="text-xs font-bold text-gray-900 block">Plano Start</span>
                                         <span class="text-xs font-black text-gray-700">Custo: R$ 29,94/mês</span>
-                                        <span class="text-[10px] text-gray-500 block mt-0.5">Site: R$ 49,90/mês (5 msg duxIA)</span>
+                                        <span class="text-[10px] text-gray-500 block mt-0.5">Site: R$ 49,90/mês (20 msg duxIA)</span>
                                     </button>
                                     <button type="button" onclick="setCalculatorPlan('essencial')" id="btn-plan-essencial"
                                         class="p-3 rounded-xl text-left border-2 border-blue-600 bg-blue-50/80 transition cursor-pointer">
                                         <span class="text-xs font-bold text-gray-900 block">⭐ Plano Essencial</span>
-                                        <span class="text-xs font-black text-brand-blue">Custo: R$ 41,94/mês</span>
-                                        <span class="text-[10px] text-gray-500 block mt-0.5">Site: R$ 69,90/mês (Completo)</span>
+                                        <span class="text-xs font-black text-brand-blue">Custo: R$ 47,94/mês</span>
+                                        <span class="text-[10px] text-gray-500 block mt-0.5">Site: R$ 79,90/mês (Completo)</span>
                                     </button>
                                 </div>
                             </div>
@@ -362,21 +362,21 @@
                                     <button type="button" onclick="setPricingMode('reference')" id="btn-mode-reference"
                                         class="calc-mode-btn p-3 rounded-xl text-left border-2 border-blue-600 bg-blue-50/80 transition cursor-pointer">
                                         <span class="text-xs font-bold text-gray-900 block">Preço de Referência</span>
-                                        <span class="text-xs font-black text-brand-blue" id="label-price-reference">R$ 69,90/mês</span>
+                                        <span class="text-xs font-black text-brand-blue" id="label-price-reference">R$ 79,90/mês</span>
                                         <span class="text-[10px] text-gray-500 block mt-0.5">Tabela padrão do site</span>
                                     </button>
 
                                     <button type="button" onclick="setPricingMode('service')" id="btn-mode-service"
                                         class="calc-mode-btn p-3 rounded-xl text-left border-2 border-gray-200 bg-white hover:border-gray-300 transition cursor-pointer">
                                         <span class="text-xs font-bold text-gray-900 block">Com Suporte Local</span>
-                                        <span class="text-xs font-black text-emerald-700" id="label-price-service">R$ 89,90/mês</span>
+                                        <span class="text-xs font-black text-emerald-700" id="label-price-service">R$ 99,90/mês</span>
                                         <span class="text-[10px] text-gray-500 block mt-0.5">Sistema + Visita/Ajuda</span>
                                     </button>
 
                                     <button type="button" onclick="setPricingMode('max')" id="btn-mode-max"
                                         class="calc-mode-btn p-3 rounded-xl text-left border-2 border-gray-200 bg-white hover:border-gray-300 transition cursor-pointer">
                                         <span class="text-xs font-bold text-gray-900 block">Teto Permitido (+50%)</span>
-                                        <span class="text-xs font-black text-purple-700" id="label-price-max">R$ 104,85/mês</span>
+                                        <span class="text-xs font-black text-purple-700" id="label-price-max">R$ 119,85/mês</span>
                                         <span class="text-[10px] text-gray-500 block mt-0.5">Com consultoria plena</span>
                                     </button>
                                 </div>
@@ -386,7 +386,7 @@
                             <div class="bg-blue-50/60 border border-blue-200/70 rounded-2xl p-4 text-xs text-gray-600 leading-relaxed flex items-start gap-3">
                                 <i class="bi bi-info-circle-fill text-brand-blue text-base mt-0.5 flex-shrink-0"></i>
                                 <span>
-                                    <strong>Como funciona o pagamento?</strong> Você paga apenas a taxa fixa de parceiro (<strong id="label-cost-info">R$ 41,94/mês</strong> por cliente ativo) e fica com 100% da diferença líquida todo mês.
+                                    <strong>Como funciona o pagamento?</strong> Você paga apenas a taxa fixa de parceiro (<strong id="label-cost-info">R$ 47,94/mês</strong> por cliente ativo) e fica com 100% da diferença líquida todo mês.
                                 </span>
                             </div>
 
@@ -404,7 +404,7 @@
 
                                 <div class="mb-6">
                                     <div class="text-4xl sm:text-5xl font-black text-emerald-400 tracking-tight" id="profit-monthly">
-                                        R$ 699,00
+                                        R$ 799,00
                                     </div>
                                     <span class="text-xs text-gray-400 font-medium">livre no seu bolso todos os meses</span>
                                 </div>
@@ -412,15 +412,15 @@
                                 <div class="space-y-3 py-4 border-y border-gray-800 text-xs">
                                     <div class="flex justify-between text-gray-300">
                                         <span>Faturamento Bruto Mensal:</span>
-                                        <span class="font-bold text-white" id="gross-monthly">R$ 1.747,50</span>
+                                        <span class="font-bold text-white" id="gross-monthly">R$ 1.997,50</span>
                                     </div>
                                     <div class="flex justify-between text-gray-400">
-                                        <span>Custo Duzz (<span id="unit-cost-label">R$ 41,94</span> x <span id="clients-count-cost">25</span>):</span>
-                                        <span class="font-bold text-red-400" id="cost-monthly">- R$ 1.048,50</span>
+                                        <span>Custo Duzz (<span id="unit-cost-label">R$ 47,94</span> x <span id="clients-count-cost">25</span>):</span>
+                                        <span class="font-bold text-red-400" id="cost-monthly">- R$ 1.198,50</span>
                                     </div>
                                     <div class="flex justify-between text-emerald-300 font-semibold pt-1 border-t border-gray-800/80">
                                         <span>Projeção de Lucro Anual:</span>
-                                        <span class="font-black text-emerald-400 text-sm" id="profit-annual">R$ 8.388,00/ano</span>
+                                        <span class="font-black text-emerald-400 text-sm" id="profit-annual">R$ 9.588,00/ano</span>
                                     </div>
                                 </div>
 
@@ -474,16 +474,16 @@
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto mb-12">
                     
-                    <!-- PLANO INICIAL (REVENDA) -->
+                    <!-- PLANO START (REVENDA) -->
                     <div class="bg-white border border-gray-200 rounded-3xl p-7 lg:p-8 shadow-lg relative flex flex-col justify-between card-hover">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <h3 class="text-2xl font-black text-gray-900">Plano Inicial</h3>
+                                <h3 class="text-2xl font-black text-gray-900">Plano Start</h3>
                                 <span id="badge-inicial-cycle" class="text-xs font-bold text-gray-700 bg-gray-100 px-2.5 py-1 rounded-lg border border-gray-200">
                                     40% OFF
                                 </span>
                             </div>
-                            <p class="text-gray-500 text-xs mb-5">O essencial para lojistas organizarem vendas, estoque e caixa no dia a dia.</p>
+                            <p class="text-gray-500 text-xs mb-5">Catálogo digital completo com PDV balcão integrado para vender online e no caixa único.</p>
 
                             <!-- Preço -->
                             <div class="mb-6 pb-5 border-b border-gray-100">
@@ -509,23 +509,39 @@
                             <ul class="space-y-3 mb-8 text-xs sm:text-sm text-gray-700">
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
-                                    <div><strong>Frente de Caixa Ágil (PDV):</strong> vendas rápidas de produtos e serviços</div>
+                                    <div><strong>Site online da marca (Catálogo):</strong> vendas online integradas e sem custo adicional</div>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
-                                    <div><strong>Controle de Estoque:</strong> entradas, baixas, grade e ficha técnica</div>
+                                    <div><strong>1 Caixa Balcão + Retiradas:</strong> fechamento de turno, sangria e auditoria segura</div>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
-                                    <div><strong>Fechamento de Caixa & Fiado:</strong> sangria, turnos e promissórias</div>
+                                    <div><strong>1 Usuário Operador:</strong> acesso prático e focado na rotina operacional</div>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
-                                    <div><strong>Impressão de Etiquetas:</strong> gôndola e código de barras</div>
+                                    <div><strong>Frente de Caixa Ágil (PDV):</strong> registro rápido de vendas físicas no balcão</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
+                                    <div><strong>Produtos, Serviços & Clientes:</strong> cadastro completo e controle de estoque essencial</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
+                                    <div><strong>Promoções no Balcão e Catálogo:</strong> combos promocionais e cupons de desconto</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
+                                    <div><strong>Consulta de Meios de Pagamento:</strong> registro com dinheiro, pix e cartões</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-green-600 mt-0.5"></i>
+                                    <div><strong>Acesso 100% Online:</strong> computador, tablet e celular simultaneamente</div>
                                 </li>
                                 <li class="flex items-start gap-2.5 bg-purple-50 p-2 rounded-lg border border-purple-100">
                                     <span class="text-sm">🧠</span>
-                                    <div><strong class="text-purple-900">5 mensagens duxIA/mês:</strong> assistente inteligente inclusa</div>
+                                    <div><strong class="text-purple-900">20 mensagens duxIA/mês:</strong> assistente inteligente para rotina de caixa</div>
                                 </li>
                                 <li class="flex items-start gap-2.5 bg-emerald-50/70 p-2 rounded-lg border border-emerald-100">
                                     <i class="bi bi-cash-coin text-emerald-600 mt-0.5"></i>
@@ -535,10 +551,10 @@
                         </div>
 
                         <div>
-                            <a id="btn-cta-inicial" href="https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Inicial%20Mensal%20(R%24%2029%2C94)"
+                            <a id="btn-cta-inicial" href="https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Start%20Mensal%20(R%24%2029%2C94)"
                                 target="_blank"
                                 class="block w-full py-3.5 bg-gray-900 hover:bg-gray-800 text-white font-extrabold rounded-xl text-center shadow-md transition">
-                                REVENDER PLANO INICIAL
+                                REVENDER PLANO START
                             </a>
                         </div>
                     </div>
@@ -556,25 +572,25 @@
                                     40% OFF
                                 </span>
                             </div>
-                            <p class="text-gray-500 text-xs mb-5">Sistema completo com comandas, XML, financeiro e IA para comércios em crescimento.</p>
+                            <p class="text-gray-500 text-xs mb-5">Tudo do Start com gestão financeira completa, múltiplos caixas, previsão e IA executiva.</p>
 
                             <!-- Preço -->
                             <div class="mb-6 pb-5 border-b border-gray-100">
                                 <div class="flex items-baseline gap-2 flex-wrap">
-                                    <span id="price-essencial-value" class="text-4xl font-black text-brand-blue tracking-tight">R$ 41,94</span>
+                                    <span id="price-essencial-value" class="text-4xl font-black text-brand-blue tracking-tight">R$ 47,94</span>
                                     <span id="price-essencial-period" class="text-gray-500 text-sm font-semibold">/mês</span>
                                 </div>
                                 <div class="mt-2 flex flex-wrap items-center gap-2">
                                     <span id="price-essencial-daily" class="inline-flex items-center gap-1 text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg border border-blue-200">
-                                        ☕ Apenas R$ 1,39 por dia
+                                        ☕ Apenas R$ 1,60 por dia
                                     </span>
                                     <span id="badge-essencial-bonus" class="inline-flex items-center gap-1 text-xs font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200 hidden">
                                         🎁 2 Meses Grátis
                                     </span>
                                 </div>
                                 <div class="mt-2 text-xs font-bold text-gray-500">
-                                    Preço site oficial: <span id="price-essencial-site" class="line-through text-gray-400">R$ 69,90/mês</span>
-                                    <span id="Daily-site-essencial" class="text-gray-400 font-medium">(R$ 2,33/dia no site)</span>
+                                    Preço site oficial: <span id="price-essencial-site" class="line-through text-gray-400">R$ 79,90/mês</span>
+                                    <span id="Daily-site-essencial" class="text-gray-400 font-medium">(R$ 2,66/dia no site)</span>
                                 </div>
                             </div>
 
@@ -582,33 +598,57 @@
                             <ul class="space-y-3 mb-8 text-xs sm:text-sm text-gray-700">
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
-                                    <div><strong>Tudo do Plano Inicial +</strong></div>
+                                    <div><strong>Tudo incluso no Plano Start +</strong></div>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
-                                    <div><strong>Comandas & App Garçom:</strong> atendimento mobile sem custo extra</div>
+                                    <div><strong>Até 3 Caixas Simultâneos (+ Retiradas):</strong> lastro em caixa gestão, conta de banco e controle por operador</div>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
-                                    <div><strong>Importação de XML & Curva ABC:</strong> entrada de notas em 1 clique</div>
+                                    <div><strong>Até 5 Usuários com Perfis & Permissões:</strong> alçadas personalizadas para operador, gerente e admin</div>
                                 </li>
                                 <li class="flex items-start gap-2.5">
                                     <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
-                                    <div><strong>Financeiro Completo & Raio-X (DRE):</strong> contas a pagar e lucro real</div>
+                                    <div><strong>Gestão Financeira & DRE Gerencial:</strong> contas a pagar, custos fixos/variáveis e lucro real</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
+                                    <div><strong>Planejamento Financeiro & Previsão:</strong> projeção dos meses seguintes e fluxo de compras</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
+                                    <div><strong>Visão Geral do Negócio com IA:</strong> painel executivo com métricas consolidadas e insights</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
+                                    <div><strong>Controle de Taxas de Cartão:</strong> configuração de prazos e taxas por bandeira</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
+                                    <div><strong>Entrada por XML em 1 Clique:</strong> abasteça o estoque direto da nota com margens automáticas</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
+                                    <div><strong>Curva ABC & Segmentação RFM:</strong> reposição estratégica e inteligência de clientes</div>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <i class="bi bi-check-circle-fill text-blue-600 mt-0.5"></i>
+                                    <div><strong>Comandas, Mesas & Agendamentos:</strong> atendimento móvel e reservas integradas</div>
                                 </li>
                                 <li class="flex items-start gap-2.5 bg-purple-50 p-2 rounded-lg border border-purple-100">
                                     <span class="text-sm">🧠</span>
-                                    <div><strong class="text-purple-900">DuxIA Expandida:</strong> 20 mensagens/mês + Insights Ativos</div>
+                                    <div><strong class="text-purple-900">duxIA Completa (50 mensagens/mês):</strong> auditoria executiva ativa</div>
                                 </li>
                                 <li class="flex items-start gap-2.5 bg-emerald-50/70 p-2 rounded-lg border border-emerald-100">
                                     <i class="bi bi-cash-coin text-emerald-600 mt-0.5"></i>
-                                    <div><strong class="text-emerald-900">Lucro sugerido:</strong> R$ 27,96 a R$ 62,91/mês por licença</div>
+                                    <div><strong class="text-emerald-900">Lucro sugerido:</strong> R$ 31,96 a R$ 71,91/mês por licença</div>
                                 </li>
                             </ul>
                         </div>
 
                         <div>
-                            <a id="btn-cta-essencial" href="https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Essencial%20Mensal%20(R%24%2041%2C94)"
+                            <a id="btn-cta-essencial" href="https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Essencial%20Mensal%20(R%24%2047%2C94)"
                                 target="_blank"
                                 class="block w-full py-3.5 bg-brand-blue hover:bg-blue-700 text-white font-extrabold rounded-xl text-center shadow-md transition">
                                 REVENDER PLANO ESSENCIAL
@@ -690,7 +730,7 @@
                 <!-- Nota de rodapé / Letras miúdas -->
                 <div class="max-w-3xl mx-auto text-center mt-6">
                     <p class="text-[11px] text-gray-400 leading-relaxed">
-                        * Os valores comercializados no site (R$ 49,90/mês no Plano Inicial e R$ 69,90/mês no Plano Essencial, com 2 meses grátis no modo anual) são referências de mercado. O parceiro possui autonomia para precificar pacotes com seus próprios serviços de suporte/implantação, desde que o valor final repassado ao cliente não seja superior a 50% do valor praticado no site oficial (teto de R$ 74,85/mês no Inicial e R$ 104,85/mês no Essencial).
+                        * Os valores comercializados no site (R$ 49,90/mês no Plano Start e R$ 79,90/mês no Plano Essencial, com 2 meses grátis no modo anual) são referências de mercado. O parceiro possui autonomia para precificar pacotes com seus próprios serviços de suporte/implantação, desde que o valor final repassado ao cliente não seja superior a 50% do valor praticado no site oficial (teto de R$ 74,85/mês no Start e R$ 119,85/mês no Essencial).
                     </p>
                 </div>
 
@@ -993,7 +1033,7 @@
                             </span>
                         </summary>
                         <p class="text-gray-600 text-sm mt-3 leading-relaxed">
-                            Você tem total autonomia. O modelo padrão é: <strong>você fatura o seu cliente final</strong> com o seu método preferido (Pix, boleto, cartão ou junto aos seus outros serviços) e repassa para a Duzz apenas o custo de revendedor (R$ 29,94/mês no Plano Inicial ou R$ 41,94/mês no Plano Essencial — ou com 2 meses grátis no modo anual). O lucro da margem fica integralmente retido com você!
+                            Você tem total autonomia. O modelo padrão é: <strong>você fatura o seu cliente final</strong> com o seu método preferido (Pix, boleto, cartão ou junto aos seus outros serviços) e repassa para a Duzz apenas o custo de revendedor (R$ 29,94/mês no Plano Start ou R$ 47,94/mês no Plano Essencial — ou com 2 meses grátis no modo anual). O lucro da margem fica integralmente retido com você!
                         </p>
                     </details>
 
@@ -1021,7 +1061,7 @@
                             </span>
                         </summary>
                         <p class="text-gray-600 text-sm mt-3 leading-relaxed">
-                            Os preços praticados no site da Duzz (R$ 49,90/mês no Plano Inicial e R$ 69,90/mês no Plano Essencial, com 2 meses grátis no modo anual) servem como valores de referência sugeridos. Para manter a proteção da marca e padrões justos de mercado, o valor repassado ao cliente não pode ser mais que <strong>50% acima do preço do site oficial</strong> (teto máximo de R$ 74,85/mês no Inicial e R$ 104,85/mês no Essencial).
+                            Os preços praticados no site da Duzz (R$ 49,90/mês no Plano Start e R$ 79,90/mês no Plano Essencial, com 2 meses grátis no modo anual) servem como valores de referência sugeridos. Para manter a proteção da marca e padrões justos de mercado, o valor repassado ao cliente não pode ser mais que <strong>50% acima do preço do site oficial</strong> (teto máximo de R$ 74,85/mês no Start e R$ 119,85/mês no Essencial).
                         </p>
                     </details>
 
@@ -1090,8 +1130,8 @@
         <div class="container mx-auto px-4 lg:px-8 max-w-5xl text-center">
             <img src="icons/logo_sem_fundo.png" alt="Duzz System" class="h-8 mx-auto mb-6 opacity-70">
             <div class="flex flex-wrap justify-center gap-6 mb-6 font-semibold">
-                <a href="index.html" class="hover:text-brand-blue transition">Home</a>
-                <a href="index.html#planos" class="hover:text-brand-blue transition">Planos Oficiais</a>
+                <a href="/" class="hover:text-brand-blue transition">Home</a>
+                <a href="/#planos" class="hover:text-brand-blue transition">Planos Oficiais</a>
                 <a href="terms.html" class="hover:text-brand-blue transition">Termos de Uso</a>
                 <a href="privacy.html" class="hover:text-brand-blue transition">Política de Privacidade</a>
             </div>
@@ -1114,11 +1154,11 @@
                 }
             },
             'essencial': {
-                costMonthly: 41.94,
+                costMonthly: 47.94,
                 prices: {
-                    'reference': 69.90,
-                    'service': 89.90,
-                    'max': 104.85
+                    'reference': 79.90,
+                    'service': 99.90,
+                    'max': 119.85
                 }
             }
         };
@@ -1217,46 +1257,46 @@
                     anualBtn.className = 'px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-emerald-600 text-white shadow-sm flex items-center gap-1.5 cursor-pointer';
                 }
 
-                // Plano Inicial Anual: R$ 299,40 /ano (2 meses grátis + 40% OFF sobre R$ 499,00)
+                // Plano Start Anual: R$ 299,40 /ano (2 meses grátis + 40% OFF sobre R$ 499,00)
                 if (priceInicialVal) priceInicialVal.textContent = 'R$ 299,40';
                 if (priceInicialPeriod) priceInicialPeriod.textContent = '/ano';
                 if (priceInicialDaily) priceInicialDaily.textContent = '☕ Apenas R$ 0,82 por dia';
                 if (badgeInicialBonus) badgeInicialBonus.classList.remove('hidden');
                 if (priceInicialSite) priceInicialSite.textContent = 'R$ 499,00/ano';
                 if (dailySiteInicial) dailySiteInicial.textContent = '(R$ 1,36/dia no site)';
-                if (btnInicial) btnInicial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Inicial%20Anual%20(R%24%20299%2C40)';
+                if (btnInicial) btnInicial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Start%20Anual%20(R%24%20299%2C40)';
 
-                // Plano Essencial Anual: R$ 419,40 /ano (2 meses grátis + 40% OFF sobre R$ 699,00)
-                if (priceEssencialVal) priceEssencialVal.textContent = 'R$ 419,40';
+                // Plano Essencial Anual: R$ 479,40 /ano (2 meses grátis + 40% OFF sobre R$ 799,00)
+                if (priceEssencialVal) priceEssencialVal.textContent = 'R$ 479,40';
                 if (priceEssencialPeriod) priceEssencialPeriod.textContent = '/ano';
-                if (priceEssencialDaily) priceEssencialDaily.textContent = '☕ Apenas R$ 1,15 por dia';
+                if (priceEssencialDaily) priceEssencialDaily.textContent = '☕ Apenas R$ 1,31 por dia';
                 if (badgeEssencialBonus) badgeEssencialBonus.classList.remove('hidden');
-                if (priceEssencialSite) priceEssencialSite.textContent = 'R$ 699,00/ano';
-                if (dailySiteEssencial) dailySiteEssencial.textContent = '(R$ 1,91/dia no site)';
-                if (btnEssencial) btnEssencial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Essencial%20Anual%20(R%24%20419%2C40)';
+                if (priceEssencialSite) priceEssencialSite.textContent = 'R$ 799,00/ano';
+                if (dailySiteEssencial) dailySiteEssencial.textContent = '(R$ 2,18/dia no site)';
+                if (btnEssencial) btnEssencial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Essencial%20Anual%20(R%24%20479%2C40)';
             } else {
                 if (mensalBtn && anualBtn) {
                     mensalBtn.className = 'px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 bg-white text-gray-900 shadow-sm cursor-pointer';
                     anualBtn.className = 'px-5 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition-all duration-200 text-gray-600 hover:text-gray-900 flex items-center gap-1.5 cursor-pointer';
                 }
 
-                // Plano Inicial Mensal: R$ 29,94 /mês
+                // Plano Start Mensal: R$ 29,94 /mês
                 if (priceInicialVal) priceInicialVal.textContent = 'R$ 29,94';
                 if (priceInicialPeriod) priceInicialPeriod.textContent = '/mês';
                 if (priceInicialDaily) priceInicialDaily.textContent = '☕ Apenas R$ 0,99 por dia';
                 if (badgeInicialBonus) badgeInicialBonus.classList.add('hidden');
                 if (priceInicialSite) priceInicialSite.textContent = 'R$ 49,90/mês';
                 if (dailySiteInicial) dailySiteInicial.textContent = '(R$ 1,66/dia no site)';
-                if (btnInicial) btnInicial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Inicial%20Mensal%20(R%24%2029%2C94)';
+                if (btnInicial) btnInicial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Start%20Mensal%20(R%24%2029%2C94)';
 
-                // Plano Essencial Mensal: R$ 41,94 /mês
-                if (priceEssencialVal) priceEssencialVal.textContent = 'R$ 41,94';
+                // Plano Essencial Mensal: R$ 47,94 /mês
+                if (priceEssencialVal) priceEssencialVal.textContent = 'R$ 47,94';
                 if (priceEssencialPeriod) priceEssencialPeriod.textContent = '/mês';
-                if (priceEssencialDaily) priceEssencialDaily.textContent = '☕ Apenas R$ 1,39 por dia';
+                if (priceEssencialDaily) priceEssencialDaily.textContent = '☕ Apenas R$ 1,60 por dia';
                 if (badgeEssencialBonus) badgeEssencialBonus.classList.add('hidden');
-                if (priceEssencialSite) priceEssencialSite.textContent = 'R$ 69,90/mês';
-                if (dailySiteEssencial) dailySiteEssencial.textContent = '(R$ 2,33/dia no site)';
-                if (btnEssencial) btnEssencial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Essencial%20Mensal%20(R%24%2041%2C94)';
+                if (priceEssencialSite) priceEssencialSite.textContent = 'R$ 79,90/mês';
+                if (dailySiteEssencial) dailySiteEssencial.textContent = '(R$ 2,66/dia no site)';
+                if (btnEssencial) btnEssencial.href = 'https://wa.me/5538998588893?text=Ol%C3%A1%2C%20quero%20ativar%20uma%20revenda%20do%20Plano%20Essencial%20Mensal%20(R%24%2047%2C94)';
             }
         }
 
