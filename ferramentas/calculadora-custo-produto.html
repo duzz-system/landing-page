@@ -361,21 +361,38 @@
 
     <!-- MAIN APP CONTAINER -->
     <main class="py-12 container mx-auto px-6 max-w-6xl">
-        <!-- BARRA DE MODELOS PRONTOS DE PRECIFICAÇÃO (PRESETS) -->
-        <div
-            class="mb-8 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white rounded-3xl p-6 shadow-xl no-print">
-            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
-                <div>
-                    <h3 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
-                        <i class="bi bi-lightning-charge-fill text-yellow-300"></i> Modelos Prontos de Precificação
-                        (1-Clique)
-                    </h3>
-                    <p class="text-xs text-orange-100 mt-1">
-                        Clique em um produto para carregar automaticamente a ficha técnica completa com insumos de
-                        exemplo:
-                    </p>
+        <!-- BARRA EXPANSÍVEL DE MODELOS PRONTOS DE PRECIFICAÇÃO (SEO + 1-CLIQUE) -->
+        <details id="presets-accordion"
+            class="group mb-4 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white rounded-2xl shadow-md no-print overflow-hidden">
+            <summary
+                class="list-none cursor-pointer px-5 py-3.5 flex items-center justify-between gap-3 select-none hover:bg-white/5 transition">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span
+                        class="w-7 h-7 rounded-lg bg-white/20 flex items-center justify-center flex-shrink-0 text-yellow-200">
+                        <i class="bi bi-lightning-charge-fill text-sm"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <h3 class="font-extrabold text-sm sm:text-base leading-tight">
+                            Modelos Prontos de Precificação (1-Clique)
+                        </h3>
+                        <p class="text-[11px] text-orange-100 truncate">
+                            5 fichas técnicas de exemplo para testar ou se inspirar
+                        </p>
+                    </div>
                 </div>
-                <div class="flex flex-wrap gap-2 justify-center">
+                <span
+                    class="inline-flex items-center gap-1.5 bg-white/15 px-3 py-1.5 rounded-xl text-[11px] font-bold flex-shrink-0 border border-white/20">
+                    <span class="hidden sm:inline group-open:hidden">Ver exemplos</span>
+                    <span class="hidden sm:group-open:inline">Ocultar</span>
+                    <i class="bi bi-chevron-down transition-transform duration-200 group-open:rotate-180"></i>
+                </span>
+            </summary>
+
+            <div class="px-5 pb-5 pt-2 border-t border-white/15">
+                <p class="text-xs text-orange-100 mb-3">
+                    Clique em um produto para carregar automaticamente a ficha técnica completa com insumos de exemplo:
+                </p>
+                <div class="flex flex-wrap gap-2">
                     <button type="button" data-preset="copao"
                         class="preset-btn bg-white/20 hover:bg-white text-white hover:text-orange-700 text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 border border-white/20 shadow-sm">
                         🥤 Copão 700ml
@@ -398,153 +415,222 @@
                     </button>
                 </div>
             </div>
+        </details>
+
+        <!-- PAINEL DE HISTÓRICO: MINHAS RECEITAS SALVAS (LOCALSTORAGE) -->
+        <div id="saved-recipes-panel"
+            class="mb-6 bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-5 no-print">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <span
+                        class="w-8 h-8 rounded-xl bg-blue-50 text-brand-blue border border-blue-100 flex items-center justify-center flex-shrink-0">
+                        <i class="bi bi-journal-bookmark-fill text-sm"></i>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-gray-900 flex items-center gap-2">
+                            <span>Minhas Receitas Salvas</span>
+                            <span id="saved-recipes-count"
+                                class="text-[11px] bg-blue-100 text-brand-blue font-extrabold px-2 py-0.5 rounded-full">0</span>
+                        </h3>
+                        <p class="text-[11px] text-gray-500">
+                            Ficam guardadas neste navegador e aparecem automaticamente no preview da sua loja abaixo.
+                        </p>
+                    </div>
+                </div>
+                <button type="button" id="new-recipe-btn"
+                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition shadow-sm flex-shrink-0">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Nova Receita</span>
+                </button>
+            </div>
+
+            <div id="saved-recipes-list" class="mt-3.5">
+                <!-- Renderizado dinamicamente via JS -->
+            </div>
         </div>
 
-        <div id="printable-ficha" class="bg-white rounded-3xl border border-gray-200 shadow-xl p-6 sm:p-10 space-y-8">
+        <div id="printable-ficha" class="bg-white rounded-3xl border border-gray-200 shadow-xl p-6 sm:p-10 space-y-6">
 
-            <!-- PRINTABLE HEADER -->
-            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
-                <div class="flex items-center gap-2">
-                    <img src="../icons/logo_sem_fundo.png" alt="Duzz System" class="h-6 w-auto">
-                    <span class="text-xs font-black text-gray-400 tracking-wider uppercase">Ficha Técnica de
-                        Produto</span>
-                </div>
-                <span
-                    class="bg-orange-50 text-orange-700 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-md border border-orange-200">
-                    Duzz System
-                </span>
-            </div>
-
-            <!-- SECTION 1: NOME DA RECEITA & RENDIMENTO -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-gray-100 pb-6">
-                <div class="md:col-span-2">
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nome do Produto / Receita /
-                        Prato</label>
-                    <input type="text" id="recipe-name" value="Bolo de Chocolate Gourmet"
-                        placeholder="Ex: Hambúrguer Artesanal, Coxinha..."
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Rendimento (Porções /
-                        Unidades)</label>
-                    <input type="number" id="recipe-yield" value="12" min="1" step="1"
-                        class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none">
-                    <p class="text-[11px] text-gray-400 mt-1">Ex: 12 fatias, 50 unidades, 1 bolo completo</p>
-                </div>
-            </div>
-
-            <!-- SECTION 2: DYNAMIC INGREDIENTS TABLE -->
-            <div>
-                <div class="flex justify-between items-center mb-4">
-                    <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
-                        <i class="bi bi-list-check text-orange-500"></i> Ingredientes & Insumos da Receita
-                    </h2>
-                    <button type="button" id="add-insumo-btn"
-                        class="px-4 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 font-bold text-xs rounded-xl transition flex items-center gap-1 no-print">
-                        <i class="bi bi-plus-lg"></i> Adicionar Insumo
-                    </button>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left text-sm border-collapse min-w-[600px]">
-                        <thead>
-                            <tr class="bg-gray-50 border-y border-gray-200 text-xs font-bold text-gray-600 uppercase">
-                                <th class="py-3 px-3">Insumo / Ingrediente</th>
-                                <th class="py-3 px-3">Preço Compra (R$)</th>
-                                <th class="py-3 px-3">Embalagem Comprada</th>
-                                <th class="py-3 px-3">Qtd Usada na Receita</th>
-                                <th class="py-3 px-3 text-right">Custo Proporcional</th>
-                                <th class="py-3 px-3 text-center no-print">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="insumos-table-body" class="divide-y divide-gray-100">
-                            <!-- JS will inject rows here -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- SECTION 3: CUSTOS INDIRETOS & MARGEM -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-gray-50 p-6 rounded-2xl border border-gray-200">
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Custos Adicionais por Lote
-                        (R$)</label>
-                    <div class="relative">
-                        <span class="absolute left-3 top-3 text-gray-400 font-bold text-sm">R$</span>
-                        <input type="number" id="input-indirect-cost" step="0.5" value="8.00" min="0"
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none bg-white">
+            <!-- EDITOR EXPANSÍVEL DA FICHA TÉCNICA -->
+            <details id="recipe-editor-accordion" class="group" open>
+                <!-- PRINTABLE HEADER / ACCORDION SUMMARY -->
+                <summary
+                    class="list-none cursor-pointer flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-100 select-none">
+                    <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                        <img src="../icons/logo_sem_fundo.png" alt="Duzz System" class="h-6 w-auto flex-shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-xs font-black text-gray-400 tracking-wider uppercase block leading-tight">
+                                Ficha Técnica de Produto
+                            </span>
+                            <div class="text-xs font-bold text-gray-700 truncate mt-0.5 no-print">
+                                <span id="editor-summary-name">Bolo de Chocolate Gourmet</span>
+                                <span class="text-gray-300 mx-1">•</span>
+                                <span id="editor-summary-price" class="text-emerald-600 font-extrabold">R$ 0,00</span>
+                            </div>
+                        </div>
                     </div>
-                    <p class="text-[11px] text-gray-400 mt-1">Gás, embalagem secundária, energia.</p>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Margem de Lucro Desejada
-                        (%)</label>
-                    <div class="relative">
-                        <input type="number" id="input-margin-pct" step="1" value="50" min="0" max="90"
-                            class="w-full pr-8 pl-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none bg-white">
-                        <span class="absolute right-3 top-2.5 text-gray-400 font-bold text-sm">%</span>
+                    <div class="flex items-center gap-2 flex-shrink-0">
+                        <span
+                            class="bg-orange-50 text-orange-700 font-extrabold text-[10px] uppercase px-2.5 py-1 rounded-md border border-orange-200">
+                            Duzz System
+                        </span>
+                        <span
+                            class="no-print inline-flex items-center gap-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-[11px] px-3 py-1.5 rounded-xl transition">
+                            <span class="group-open:hidden">Editar ficha</span>
+                            <span class="hidden group-open:inline">Recolher</span>
+                            <i class="bi bi-chevron-down transition-transform duration-200 group-open:rotate-180"></i>
+                        </span>
                     </div>
-                    <p class="text-[11px] text-gray-400 mt-1">Margem de lucro sobre o preço de venda.</p>
-                </div>
+                </summary>
 
-                <div>
-                    <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Taxas Venda / Cartão / App
-                        (%)</label>
-                    <div class="relative">
-                        <input type="number" id="input-fee-pct" step="0.5" value="5" min="0" max="90"
-                            class="w-full pr-8 pl-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none bg-white">
-                        <span class="absolute right-3 top-2.5 text-gray-400 font-bold text-sm">%</span>
+                <div class="pt-6 space-y-8">
+                    <!-- SECTION 1: NOME DA RECEITA & RENDIMENTO -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-gray-100 pb-6">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Nome do Produto /
+                                Receita /
+                                Prato</label>
+                            <input type="text" id="recipe-name" value="Bolo de Chocolate Gourmet"
+                                placeholder="Ex: Hambúrguer Artesanal, Coxinha..."
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Rendimento (Porções /
+                                Unidades)</label>
+                            <input type="number" id="recipe-yield" value="12" min="1" step="1"
+                                class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none">
+                            <p class="text-[11px] text-gray-400 mt-1">Ex: 12 fatias, 50 unidades, 1 bolo completo</p>
+                        </div>
                     </div>
-                    <p class="text-[11px] text-gray-400 mt-1">Comissão iFood, maquininha ou cartão.</p>
-                </div>
-            </div>
 
-            <!-- SECTION 4: RESUMO & RESULTADOS -->
-            <div
-                class="bg-gray-900 text-white rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
-                <div class="border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0 md:pr-4">
-                    <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Custo Total da Receita</span>
-                    <div class="text-2xl font-extrabold text-orange-400" id="res-total-recipe-cost">R$ 0,00</div>
-                </div>
+                    <!-- SECTION 2: DYNAMIC INGREDIENTS TABLE -->
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                                <i class="bi bi-list-check text-orange-500"></i> Ingredientes & Insumos da Receita
+                            </h2>
+                            <button type="button" id="add-insumo-btn"
+                                class="px-4 py-2 bg-orange-100 hover:bg-orange-200 text-orange-700 font-bold text-xs rounded-xl transition flex items-center gap-1 no-print">
+                                <i class="bi bi-plus-lg"></i> Adicionar Insumo
+                            </button>
+                        </div>
 
-                <div class="border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0 md:pr-4">
-                    <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Custo por Porção</span>
-                    <div class="text-2xl font-extrabold text-white" id="res-portion-cost">R$ 0,00</div>
-                </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm border-collapse min-w-[600px]">
+                                <thead>
+                                    <tr
+                                        class="bg-gray-50 border-y border-gray-200 text-xs font-bold text-gray-600 uppercase">
+                                        <th class="py-3 px-3">Insumo / Ingrediente</th>
+                                        <th class="py-3 px-3">Preço Compra (R$)</th>
+                                        <th class="py-3 px-3">Embalagem Comprada</th>
+                                        <th class="py-3 px-3">Qtd Usada na Receita</th>
+                                        <th class="py-3 px-3 text-right">Custo Proporcional</th>
+                                        <th class="py-3 px-3 text-center no-print">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="insumos-table-body" class="divide-y divide-gray-100">
+                                    <!-- JS will inject rows here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
 
-                <div class="border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0 md:pr-4">
-                    <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Preço de Venda Sugerido</span>
-                    <div class="text-3xl font-extrabold text-green-400" id="res-portion-sale-price">R$ 0,00</div>
-                </div>
+                    <!-- SECTION 3: CUSTOS INDIRETOS & MARGEM -->
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-3 gap-6 bg-gray-50 p-6 rounded-2xl border border-gray-200">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Custos Adicionais por
+                                Lote
+                                (R$)</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-3 text-gray-400 font-bold text-sm">R$</span>
+                                <input type="number" id="input-indirect-cost" step="0.5" value="8.00" min="0"
+                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none bg-white">
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Gás, embalagem secundária, energia.</p>
+                        </div>
 
-                <div>
-                    <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Lucro por Porção</span>
-                    <div class="text-2xl font-extrabold text-green-300" id="res-portion-profit">R$ 0,00</div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Margem de Lucro Desejada
+                                (%)</label>
+                            <div class="relative">
+                                <input type="number" id="input-margin-pct" step="1" value="50" min="0" max="90"
+                                    class="w-full pr-8 pl-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none bg-white">
+                                <span class="absolute right-3 top-2.5 text-gray-400 font-bold text-sm">%</span>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Margem de lucro sobre o preço de venda.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-700 uppercase mb-1">Taxas Venda / Cartão /
+                                App
+                                (%)</label>
+                            <div class="relative">
+                                <input type="number" id="input-fee-pct" step="0.5" value="5" min="0" max="90"
+                                    class="w-full pr-8 pl-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-orange-500 font-bold text-gray-800 outline-none bg-white">
+                                <span class="absolute right-3 top-2.5 text-gray-400 font-bold text-sm">%</span>
+                            </div>
+                            <p class="text-[11px] text-gray-400 mt-1">Comissão iFood, maquininha ou cartão.</p>
+                        </div>
+                    </div>
+
+                    <!-- SECTION 4: RESUMO & RESULTADOS -->
+                    <div
+                        class="bg-gray-900 text-white rounded-2xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                        <div class="border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0 md:pr-4">
+                            <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Custo Total da
+                                Receita</span>
+                            <div class="text-2xl font-extrabold text-orange-400" id="res-total-recipe-cost">R$ 0,00
+                            </div>
+                        </div>
+
+                        <div class="border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0 md:pr-4">
+                            <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Custo por Porção</span>
+                            <div class="text-2xl font-extrabold text-white" id="res-portion-cost">R$ 0,00</div>
+                        </div>
+
+                        <div class="border-b md:border-b-0 md:border-r border-gray-800 pb-4 md:pb-0 md:pr-4">
+                            <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Preço de Venda
+                                Sugerido</span>
+                            <div class="text-3xl font-extrabold text-green-400" id="res-portion-sale-price">R$ 0,00
+                            </div>
+                        </div>
+
+                        <div>
+                            <span class="text-xs text-gray-400 uppercase font-bold block mb-1">Lucro por Porção</span>
+                            <div class="text-2xl font-extrabold text-green-300" id="res-portion-profit">R$ 0,00</div>
+                        </div>
+                    </div>
                 </div>
-            </div>
+            </details>
 
             <!-- PRINT / COPY / WHATSAPP SUMMARY BUTTONS -->
             <div class="space-y-3 pt-2 no-print">
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <button id="save-recipe-btn" type="button"
+                        class="w-full px-4 py-3.5 bg-brand-blue hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-blue-900/20">
+                        <i class="bi bi-bookmark-check-fill text-sm"></i>
+                        <span id="save-recipe-btn-text">Salvar Receita</span>
+                    </button>
+
                     <button id="open-wa-modal-btn" type="button"
-                        class="w-full px-5 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20">
+                        class="w-full px-4 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/20">
                         <i class="bi bi-whatsapp text-sm"></i> Salvar no WhatsApp
                     </button>
 
                     <button id="copy-summary-btn" type="button"
-                        class="w-full px-5 py-3.5 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                        class="w-full px-4 py-3.5 bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
                         <i class="bi bi-clipboard-check text-green-400"></i> Copiar Resumo
                     </button>
 
                     <button id="print-summary-btn" type="button"
-                        class="w-full px-5 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
+                        class="w-full px-4 py-3.5 bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs rounded-xl transition flex items-center justify-center gap-2">
                         <i class="bi bi-printer"></i> Imprimir / PDF
                     </button>
 
                     <a href="https://app.duzzsystem.com.br/onboarding" target="_blank"
                         onclick="gtag('event', 'click_cta', { 'button_location': 'recipe_tool_card', 'button_name': 'Automatizar Ficha Técnica no Duzz' }); fbq('track', 'Lead');"
-                        class="w-full btn-primary text-white font-bold px-5 py-3.5 rounded-xl transition shadow-lg text-xs text-center flex items-center justify-center">
+                        class="w-full btn-primary text-white font-bold px-4 py-3.5 rounded-xl transition shadow-lg text-xs text-center flex items-center justify-center">
                         Automatizar no Duzz
                     </a>
                 </div>
@@ -557,9 +643,10 @@
             </div>
 
             <!-- DUZZ STORE REALISTIC PREVIEW SIMULATOR -->
-            <div id="duzz-store-preview-section" class="mt-10 pt-6 border-t border-gray-100 no-print">
+            <div id="duzz-store-preview-section" class="mt-10 pt-6 border-t border-gray-100 scroll-mt-24 no-print">
                 <!-- Outer Presentation Stage (Distinct device/browser frame container) -->
-                <div class="bg-slate-100/80 rounded-3xl p-5 sm:p-7 border border-slate-300 shadow-sm">
+                <div id="duzz-store-stage"
+                    class="bg-slate-100/80 rounded-3xl p-5 sm:p-7 border border-slate-300 shadow-sm transition-all duration-500">
 
                     <!-- Header of the Stage -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -662,16 +749,17 @@
                                         class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 shadow-sm">
                                         <i class="bi bi-bag"></i>
                                         <span class="hidden sm:inline">Sacola</span>
-                                        <span
-                                            class="bg-emerald-600 text-white text-[10px] font-black rounded-full w-4 h-4 flex items-center justify-center">1</span>
+                                        <span id="preview-bag-count"
+                                            class="bg-emerald-600 text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">1</span>
                                     </span>
                                 </div>
                             </div>
 
                             <!-- Category Pills inside Store -->
                             <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs no-scrollbar">
-                                <span class="bg-slate-900 text-white font-bold px-3 py-1 rounded-lg flex-shrink-0">Todos
-                                    os Itens</span>
+                                <span id="preview-all-items-pill"
+                                    class="bg-slate-900 text-white font-bold px-3 py-1 rounded-lg flex-shrink-0">Todos
+                                    os Itens (1)</span>
                                 <span
                                     class="bg-gray-100 text-gray-600 font-semibold px-3 py-1 rounded-lg flex-shrink-0">Cardápio
                                     da Casa</span>
@@ -683,41 +771,9 @@
                                     & Doces</span>
                             </div>
 
-                            <!-- Product Card inside Store -->
-                            <div
-                                class="bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                                <div class="flex items-start gap-4">
-                                    <div
-                                        class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-3xl text-orange-500 flex-shrink-0 shadow-sm">
-                                        <i class="bi bi-box2-heart-fill"></i>
-                                    </div>
-                                    <div>
-                                        <span
-                                            class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold uppercase px-2 py-0.5 rounded mb-1">
-                                            Item Calculado na Ficha Técnica
-                                        </span>
-                                        <h4 id="preview-product-title"
-                                            class="text-base sm:text-lg font-black text-gray-900 leading-snug">
-                                            Produto em Preparo
-                                        </h4>
-                                        <p id="preview-product-desc" class="text-xs text-gray-500 mt-1">
-                                            Rendimento: 1 porção(ões) • Insumos padronizados no sistema
-                                        </p>
-                                        <div class="mt-2 flex items-center gap-2 text-xs">
-                                            <span class="text-gray-500 font-medium">Preço na sua loja:</span>
-                                            <span id="preview-product-price"
-                                                class="text-xl font-black text-emerald-600">R$ 0,00</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="w-full sm:w-auto flex-shrink-0">
-                                    <span
-                                        class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-slate-900 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm">
-                                        <i class="bi bi-plus-circle"></i>
-                                        <span>Adicionar à Sacola</span>
-                                    </span>
-                                </div>
+                            <!-- Dynamic Product Cards inside Store (All Saved Recipes + Active Recipe) -->
+                            <div id="preview-products-list" class="grid grid-cols-1 gap-3.5">
+                                <!-- Renderizado dinamicamente via JS -->
                             </div>
 
                             <!-- Customer WhatsApp Checkout Simulation Bar -->
@@ -725,14 +781,16 @@
                                 class="bg-slate-900 text-white rounded-xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
                                 <div class="text-xs text-center sm:text-left">
                                     <span class="text-slate-400">Simulação de Pedido do Cliente:</span>
-                                    <span class="font-bold text-white block sm:inline sm:ml-1">1 item na sacola • Pedido
+                                    <span id="preview-checkout-summary"
+                                        class="font-bold text-white block sm:inline sm:ml-1">1 item na sacola • Pedido
                                         enviado formatado no seu WhatsApp</span>
                                 </div>
-                                <span
-                                    class="bg-emerald-500 text-slate-950 font-black text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 flex-shrink-0">
+                                <a href="https://api.whatsapp.com/send?phone=5538998588893&text=Ol%C3%A1!%20Testei%20o%20preview%20da%20Duzz%20Store%20na%20calculadora%20e%20quero%20saber%20como%20ativar%20minha%20loja%20virtual."
+                                    target="_blank" id="preview-checkout-wa-btn"
+                                    class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs px-4 py-2 rounded-lg flex items-center gap-1.5 flex-shrink-0 transition">
                                     <i class="bi bi-whatsapp"></i>
                                     <span>Pedir pelo WhatsApp</span>
-                                </span>
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -1074,7 +1132,7 @@
 
     <!-- MODAL CAPTURA LEAD WHATSAPP -->
     <div id="wa-modal"
-        class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        class="fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] hidden flex items-center justify-center p-4">
         <div
             class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-100 relative animate-fade-in">
             <button id="close-wa-modal-btn" type="button"
@@ -1108,6 +1166,13 @@
                         <span class="font-extrabold text-emerald-700" id="wa-modal-price">R$ 0,00</span>
                     </div>
                 </div>
+            </div>
+
+            <div
+                class="mb-4 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200/80 text-[11px] text-amber-900 flex items-center gap-2">
+                <i class="bi bi-display text-amber-600 flex-shrink-0"></i>
+                <span>Veja logo atrás: seu produto já está montado no <strong>preview do seu site de
+                        vendas</strong>!</span>
             </div>
 
             <!-- FORM -->
@@ -1329,28 +1394,448 @@
                 document.getElementById('res-portion-sale-price').textContent = formatBRL(portionSalePrice);
                 document.getElementById('res-portion-profit').textContent = formatBRL(portionProfit);
 
+                const editorSummaryName = document.getElementById('editor-summary-name');
+                const editorSummaryPrice = document.getElementById('editor-summary-price');
+                const nameInputEl = document.getElementById('recipe-name');
+                if (editorSummaryName) {
+                    editorSummaryName.textContent = (nameInputEl && nameInputEl.value.trim()) ? nameInputEl.value.trim() : 'Nova Receita';
+                }
+                if (editorSummaryPrice) {
+                    editorSummaryPrice.textContent = formatBRL(portionSalePrice);
+                }
+
+                lastComputedMetrics = { totalRecipeCost, portionCost, portionSalePrice, portionProfit };
+
                 // Atualizar Simulador em Tempo Real do Duzz Store
                 updateDuzzStorePreview(portionSalePrice);
             }
 
+            // =========================================================================
+            // HISTÓRICO DE RECEITAS (LOCALSTORAGE) + SIMULADOR MULTI-PRODUTOS DUZZ STORE
+            // =========================================================================
+            const STORAGE_KEY_RECIPES = 'duzz_saved_recipes_v1';
+            const STORAGE_KEY_STORE_NAME = 'duzz_lead_name';
+
+            let savedRecipes = [];
+            let currentRecipeId = null;
+            let lastComputedMetrics = { totalRecipeCost: 0, portionCost: 0, portionSalePrice: 0, portionProfit: 0 };
+            let previewCart = {}; // { key: { name, price, qty } }
+
+            const savedRecipesListEl = document.getElementById('saved-recipes-list');
+            const savedRecipesCountEl = document.getElementById('saved-recipes-count');
+            const saveRecipeBtn = document.getElementById('save-recipe-btn');
+            const saveRecipeBtnText = document.getElementById('save-recipe-btn-text');
+            const newRecipeBtn = document.getElementById('new-recipe-btn');
+            const recipeEditorAccordion = document.getElementById('recipe-editor-accordion');
+
+            function setRecipeEditorOpen(isOpen) {
+                if (recipeEditorAccordion) {
+                    recipeEditorAccordion.open = Boolean(isOpen);
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function slugifyStore(text) {
+                const cleaned = String(text || '')
+                    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .substring(0, 28);
+                return cleaned || 'sua-loja';
+            }
+
+            function loadSavedRecipes() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY_RECIPES);
+                    const parsed = raw ? JSON.parse(raw) : [];
+                    savedRecipes = Array.isArray(parsed) ? parsed : [];
+                } catch (e) {
+                    savedRecipes = [];
+                }
+            }
+
+            function persistSavedRecipes() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_RECIPES, JSON.stringify(savedRecipes));
+                } catch (e) { }
+            }
+
+            function showInlineToast(message) {
+                if (!toast) return;
+                toast.innerHTML = message;
+                toast.classList.remove('hidden');
+                clearTimeout(toast._hideTimer);
+                toast._hideTimer = setTimeout(() => toast.classList.add('hidden'), 3800);
+            }
+
+            function updateSaveButtonLabel() {
+                if (!saveRecipeBtnText) return;
+                saveRecipeBtnText.textContent = currentRecipeId ? 'Atualizar Receita' : 'Salvar Receita';
+            }
+
+            function saveCurrentRecipe(showFeedback = true) {
+                const nameInput = document.getElementById('recipe-name');
+                const recipeName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Receita sem nome';
+                const yieldCount = Math.max(1, parseInt(recipeYield.value) || 1);
+                const indirectCost = parseFloat(inputIndirect.value) || 0;
+                const margin = parseFloat(inputMargin.value) || 0;
+                const fee = parseFloat(inputFee.value) || 0;
+
+                const recipePayload = {
+                    id: currentRecipeId || `rec_${Date.now()}`,
+                    name: recipeName,
+                    yield: yieldCount,
+                    indirectCost,
+                    margin,
+                    fee,
+                    insumos: JSON.parse(JSON.stringify(insumos)),
+                    totalRecipeCost: lastComputedMetrics.totalRecipeCost,
+                    portionCost: lastComputedMetrics.portionCost,
+                    portionSalePrice: lastComputedMetrics.portionSalePrice,
+                    portionProfit: lastComputedMetrics.portionProfit,
+                    updatedAt: new Date().toISOString()
+                };
+
+                const existingIdx = savedRecipes.findIndex(r => r.id === recipePayload.id);
+                const isUpdate = existingIdx >= 0;
+                if (isUpdate) {
+                    savedRecipes[existingIdx] = recipePayload;
+                } else {
+                    savedRecipes.unshift(recipePayload);
+                }
+
+                currentRecipeId = recipePayload.id;
+                userEditedRecipe = true;
+                persistSavedRecipes();
+                updateSaveButtonLabel();
+                renderSavedRecipesPanel();
+                updateDuzzStorePreview(lastComputedMetrics.portionSalePrice);
+
+                if (showFeedback) {
+                    showInlineToast(
+                        isUpdate
+                            ? `✅ Receita <strong>${escapeHtml(recipeName)}</strong> atualizada no histórico e no preview da loja!`
+                            : `✅ Receita <strong>${escapeHtml(recipeName)}</strong> salva! Ela já aparece no preview da sua loja abaixo.`
+                    );
+                }
+            }
+
+            function loadRecipeIntoForm(recipeId) {
+                const target = savedRecipes.find(r => r.id === recipeId);
+                if (!target) return;
+
+                currentRecipeId = target.id;
+                userEditedRecipe = true;
+
+                const nameInput = document.getElementById('recipe-name');
+                if (nameInput) nameInput.value = target.name;
+                recipeYield.value = target.yield || 1;
+                inputIndirect.value = (parseFloat(target.indirectCost) || 0).toFixed(2);
+                inputMargin.value = target.margin ?? 50;
+                inputFee.value = target.fee ?? 5;
+                insumos = JSON.parse(JSON.stringify(target.insumos || []));
+
+                updateSaveButtonLabel();
+                setRecipeEditorOpen(true);
+                renderTable();
+                calculate();
+                renderSavedRecipesPanel();
+
+                document.getElementById('printable-ficha').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            function startNewRecipe() {
+                currentRecipeId = null;
+                userEditedRecipe = true;
+
+                const nameInput = document.getElementById('recipe-name');
+                if (nameInput) nameInput.value = '';
+                recipeYield.value = 1;
+                inputIndirect.value = '0.00';
+                inputMargin.value = 50;
+                inputFee.value = 5;
+                insumos = [
+                    { name: 'Ingrediente 1', packagePrice: 0.00, packageQty: 1, packageUnit: 'kg', recipeQty: 100, recipeUnit: 'g' }
+                ];
+
+                updateSaveButtonLabel();
+                setRecipeEditorOpen(true);
+                renderTable();
+                calculate();
+                renderSavedRecipesPanel();
+
+                if (nameInput) {
+                    nameInput.focus();
+                }
+            }
+
+            function deleteSavedRecipe(recipeId) {
+                const target = savedRecipes.find(r => r.id === recipeId);
+                if (!target) return;
+                if (!confirm(`Remover "${target.name}" das suas receitas salvas?`)) return;
+
+                savedRecipes = savedRecipes.filter(r => r.id !== recipeId);
+                if (currentRecipeId === recipeId) {
+                    currentRecipeId = null;
+                    updateSaveButtonLabel();
+                }
+                delete previewCart[recipeId];
+                persistSavedRecipes();
+                renderSavedRecipesPanel();
+                updateDuzzStorePreview(lastComputedMetrics.portionSalePrice);
+            }
+
+            function renderSavedRecipesPanel() {
+                if (!savedRecipesListEl || !savedRecipesCountEl) return;
+                savedRecipesCountEl.textContent = String(savedRecipes.length);
+
+                if (savedRecipes.length === 0) {
+                    savedRecipesListEl.innerHTML = `
+                        <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl px-4 py-3 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span>Nenhuma receita salva ainda. Monte sua ficha técnica abaixo e clique em <strong class="text-brand-blue">Salvar Receita</strong> para montar seu catálogo no preview da loja!</span>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const cardsHtml = savedRecipes.map(rec => {
+                    const isActive = rec.id === currentRecipeId;
+                    const borderClass = isActive
+                        ? 'border-brand-blue bg-blue-50/70 ring-2 ring-blue-100'
+                        : 'border-gray-200 bg-gray-50/70 hover:border-blue-300 hover:bg-blue-50/30';
+                    return `
+                        <div class="rounded-xl border p-3 transition flex items-center justify-between gap-2.5 ${borderClass}">
+                            <button type="button" data-load-recipe="${escapeHtml(rec.id)}"
+                                class="text-left min-w-0 flex-1 focus:outline-none">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="font-extrabold text-xs text-gray-900 truncate">${escapeHtml(rec.name)}</span>
+                                    ${isActive ? '<span class="text-[9px] font-extrabold uppercase bg-brand-blue text-white px-1.5 py-0.5 rounded flex-shrink-0">Editando</span>' : ''}
+                                </div>
+                                <div class="text-[11px] text-gray-500 mt-0.5 flex items-center gap-2 flex-wrap">
+                                    <span>Custo: <strong class="text-gray-700">${formatBRL(rec.portionCost || 0)}</strong></span>
+                                    <span>•</span>
+                                    <span>Venda: <strong class="text-emerald-700">${formatBRL(rec.portionSalePrice || 0)}</strong></span>
+                                </div>
+                            </button>
+                            <button type="button" data-delete-recipe="${escapeHtml(rec.id)}" title="Excluir receita"
+                                class="text-gray-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition flex-shrink-0">
+                                <i class="bi bi-trash text-xs"></i>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                savedRecipesListEl.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${cardsHtml}</div>`;
+
+                savedRecipesListEl.querySelectorAll('[data-load-recipe]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        loadRecipeIntoForm(btn.getAttribute('data-load-recipe'));
+                    });
+                });
+
+                savedRecipesListEl.querySelectorAll('[data-delete-recipe]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        deleteSavedRecipe(btn.getAttribute('data-delete-recipe'));
+                    });
+                });
+            }
+
+            function updatePreviewCartUI() {
+                const bagCountEl = document.getElementById('preview-bag-count');
+                const checkoutSummaryEl = document.getElementById('preview-checkout-summary');
+
+                const entries = Object.values(previewCart);
+                const totalQty = entries.reduce((acc, item) => acc + item.qty, 0);
+                const totalVal = entries.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+                if (bagCountEl) {
+                    bagCountEl.textContent = String(totalQty);
+                }
+                if (checkoutSummaryEl) {
+                    if (totalQty === 0) {
+                        checkoutSummaryEl.textContent = 'Clique em "Adicionar à Sacola" nos seus produtos para simular um pedido no WhatsApp';
+                    } else {
+                        const label = totalQty === 1 ? '1 item na sacola' : `${totalQty} itens na sacola`;
+                        checkoutSummaryEl.textContent = `${label} (${formatBRL(totalVal)}) • Pedido enviado formatado no seu WhatsApp`;
+                    }
+                }
+            }
+
             function updateDuzzStorePreview(portionSalePrice) {
                 const nameInput = document.getElementById('recipe-name');
-                const recipeName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Produto Exemplo';
-                const yieldCount = recipeYield ? (recipeYield.value || '1') : '1';
+                const currentName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : 'Novo Produto';
+                const currentYield = recipeYield ? (recipeYield.value || '1') : '1';
+                const currentPrice = portionSalePrice || 0;
 
-                const previewTitle = document.getElementById('preview-product-title');
-                const previewPrice = document.getElementById('preview-product-price');
-                const previewDesc = document.getElementById('preview-product-desc');
-
-                if (previewTitle) previewTitle.textContent = recipeName;
-                if (previewPrice) previewPrice.textContent = formatBRL(portionSalePrice || 0);
-                if (previewDesc) previewDesc.textContent = `Rendimento: ${yieldCount} porção(ões) • Insumos padronizados no sistema`;
-
-                const duzzStoreWaCta = document.getElementById('duzz-store-wa-cta');
-                if (duzzStoreWaCta) {
-                    const inboundMsg = `Olá! Usei a calculadora de ficha técnica (${recipeName}) e quero ver como ter esse site de vendas + baixa automática de insumos no meu negócio.`;
-                    duzzStoreWaCta.href = `https://api.whatsapp.com/send?phone=5538998588893&text=${encodeURIComponent(inboundMsg)}`;
+                // Personalizar nome e slug da loja se o usuário já informou o nome/negócio
+                const savedStoreName = localStorage.getItem(STORAGE_KEY_STORE_NAME) || sessionStorage.getItem(STORAGE_KEY_STORE_NAME);
+                const previewStoreNameEl = document.getElementById('preview-store-name');
+                const previewStoreSlugEl = document.getElementById('preview-store-slug');
+                if (savedStoreName && savedStoreName.trim()) {
+                    const cleanName = savedStoreName.trim();
+                    if (previewStoreNameEl) previewStoreNameEl.textContent = cleanName;
+                    if (previewStoreSlugEl) previewStoreSlugEl.textContent = slugifyStore(cleanName);
                 }
+
+                // Montar lista combinada: receitas salvas + receita em edição (sem duplicar)
+                const catalogItems = [];
+                const activeSaved = currentRecipeId ? savedRecipes.find(r => r.id === currentRecipeId) : null;
+
+                if (!activeSaved) {
+                    catalogItems.push({
+                        key: '__active__',
+                        name: currentName,
+                        yield: currentYield,
+                        price: currentPrice,
+                        badge: savedRecipes.length > 0 ? 'Em edição agora' : 'Item Calculado na Ficha Técnica',
+                        isActive: true
+                    });
+                }
+
+                savedRecipes.forEach(rec => {
+                    const isEditingThis = rec.id === currentRecipeId;
+                    catalogItems.push({
+                        key: rec.id,
+                        name: isEditingThis ? currentName : rec.name,
+                        yield: isEditingThis ? currentYield : (rec.yield || 1),
+                        price: isEditingThis ? currentPrice : (rec.portionSalePrice || 0),
+                        badge: isEditingThis ? 'Editando agora' : 'Salvo no seu catálogo',
+                        isActive: isEditingThis
+                    });
+                });
+
+                // Atualizar pill de contagem
+                const allItemsPill = document.getElementById('preview-all-items-pill');
+                if (allItemsPill) {
+                    allItemsPill.textContent = `Todos os Itens (${catalogItems.length})`;
+                }
+
+                // Renderizar cards no simulador
+                const previewListEl = document.getElementById('preview-products-list');
+                if (previewListEl) {
+                    previewListEl.className = catalogItems.length > 1
+                        ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5'
+                        : 'grid grid-cols-1 gap-3.5';
+
+                    previewListEl.innerHTML = catalogItems.map(item => {
+                        const badgeClass = item.isActive
+                            ? 'bg-amber-100 text-amber-800'
+                            : 'bg-emerald-100 text-emerald-800';
+                        const cardBorder = item.isActive
+                            ? 'border-amber-200 bg-slate-50'
+                            : 'border-slate-200 bg-slate-50';
+                        const qtyInCart = previewCart[item.key] ? previewCart[item.key].qty : 0;
+
+                        return `
+                            <div class="rounded-2xl border p-4 flex flex-col justify-between gap-3 ${cardBorder}">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl text-orange-500 flex-shrink-0 shadow-sm">
+                                        <i class="bi bi-box2-heart-fill"></i>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <span class="inline-block ${badgeClass} text-[10px] font-bold uppercase px-2 py-0.5 rounded mb-1">
+                                            ${escapeHtml(item.badge)}
+                                        </span>
+                                        <h4 class="text-sm sm:text-base font-black text-gray-900 leading-snug truncate">
+                                            ${escapeHtml(item.name)}
+                                        </h4>
+                                        <p class="text-[11px] text-gray-500 mt-0.5">
+                                            Rendimento: ${escapeHtml(item.yield)} porção(ões) • Insumos padronizados
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
+                                    <div>
+                                        <span class="text-[10px] text-gray-500 block font-medium">Preço na sua loja</span>
+                                        <span class="text-lg font-black text-emerald-600">${formatBRL(item.price)}</span>
+                                    </div>
+                                    <button type="button" data-add-preview-cart="${escapeHtml(item.key)}"
+                                        data-item-name="${escapeHtml(item.name)}" data-item-price="${item.price}"
+                                        class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                                        <i class="bi bi-plus-circle"></i>
+                                        <span>${qtyInCart > 0 ? `Na sacola (${qtyInCart})` : 'Adicionar à Sacola'}</span>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    previewListEl.querySelectorAll('[data-add-preview-cart]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const key = btn.getAttribute('data-add-preview-cart');
+                            const name = btn.getAttribute('data-item-name');
+                            const price = parseFloat(btn.getAttribute('data-item-price')) || 0;
+                            if (!previewCart[key]) {
+                                previewCart[key] = { name, price, qty: 0 };
+                            }
+                            previewCart[key].qty += 1;
+                            previewCart[key].price = price;
+                            previewCart[key].name = name;
+                            updateDuzzStorePreview(lastComputedMetrics.portionSalePrice);
+                        });
+                    });
+                }
+
+                // Sincronizar preços no carrinho se o usuário editou
+                if (previewCart['__active__']) {
+                    previewCart['__active__'].price = currentPrice;
+                    previewCart['__active__'].name = currentName;
+                }
+                if (currentRecipeId && previewCart[currentRecipeId]) {
+                    previewCart[currentRecipeId].price = currentPrice;
+                    previewCart[currentRecipeId].name = currentName;
+                }
+                updatePreviewCartUI();
+
+                // Atualizar links de WhatsApp do Simulador Duzz Store
+                const duzzStoreWaCta = document.getElementById('duzz-store-wa-cta');
+                const previewCheckoutWaBtn = document.getElementById('preview-checkout-wa-btn');
+                let inboundMsg = '';
+                if (savedRecipes.length > 1) {
+                    const sampleNames = savedRecipes.slice(0, 3).map(r => r.name).join(', ');
+                    inboundMsg = `Olá! Montei ${savedRecipes.length} fichas técnicas na calculadora (${sampleNames}) e quero ver como colocar meu cardápio nesse site de vendas + baixa automática de insumos.`;
+                } else {
+                    inboundMsg = `Olá! Usei a calculadora de ficha técnica (${currentName}) e quero ver como ter esse site de vendas + baixa automática de insumos no meu negócio.`;
+                }
+                const waLink = `https://api.whatsapp.com/send?phone=5538998588893&text=${encodeURIComponent(inboundMsg)}`;
+                if (duzzStoreWaCta) duzzStoreWaCta.href = waLink;
+                if (previewCheckoutWaBtn) previewCheckoutWaBtn.href = waLink;
+            }
+
+            function focusDuzzStorePreview(highlight = true) {
+                const previewSection = document.getElementById('duzz-store-preview-section');
+                const previewStage = document.getElementById('duzz-store-stage');
+                if (previewSection) {
+                    previewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                if (highlight && previewStage) {
+                    previewStage.classList.add('ring-4', 'ring-emerald-400/80', 'shadow-xl');
+                    clearTimeout(previewStage._highlightTimer);
+                    previewStage._highlightTimer = setTimeout(() => {
+                        previewStage.classList.remove('ring-4', 'ring-emerald-400/80', 'shadow-xl');
+                    }, 2400);
+                }
+            }
+
+            if (saveRecipeBtn) {
+                saveRecipeBtn.addEventListener('click', () => {
+                    saveCurrentRecipe(true);
+                    setRecipeEditorOpen(false);
+                    focusDuzzStorePreview(true);
+                });
+            }
+            if (newRecipeBtn) {
+                newRecipeBtn.addEventListener('click', startNewRecipe);
             }
 
             function formatBRL(val) {
@@ -1501,6 +1986,9 @@
                     if (leadModalPhoneHint) leadModalPhoneHint.textContent = 'Informe com DDD para gerar a versão de impressão.';
                 }
 
+                // Direcionar a tela de fundo para o preview da Duzz Store antes de exibir o modal
+                focusDuzzStorePreview(true);
+
                 waModal.classList.remove('hidden');
                 document.body.classList.add('overflow-hidden');
                 if (waLeadName) waLeadName.focus();
@@ -1513,6 +2001,13 @@
             }
 
             function executeAction(action) {
+                if (userEditedRecipe) {
+                    saveCurrentRecipe(false);
+                }
+                if (action !== 'print') {
+                    focusDuzzStorePreview(true);
+                }
+
                 const recipeName = recipeNameInput && recipeNameInput.value.trim() ? recipeNameInput.value.trim() : 'Ficha Técnica';
                 const yieldCount = recipeYield.value || '1';
                 const totalCost = document.getElementById('res-total-recipe-cost').textContent;
@@ -1561,6 +2056,7 @@
                 } else if (action === 'copy') {
                     executeCopySummary();
                 } else if (action === 'print') {
+                    setRecipeEditorOpen(true);
                     setTimeout(() => {
                         window.print();
                     }, 250);
@@ -1602,10 +2098,16 @@
                         return;
                     }
 
-                    // Salvar no sessionStorage para não solicitar novamente na sessão
+                    // Salvar no sessionStorage e localStorage para personalizar a loja e não solicitar novamente
                     sessionStorage.setItem('duzz_lead_captured', 'true');
                     sessionStorage.setItem('duzz_lead_name', name);
                     sessionStorage.setItem('duzz_lead_phone', phone);
+                    try { localStorage.setItem(STORAGE_KEY_STORE_NAME, name); } catch (err) { }
+
+                    if (userEditedRecipe) {
+                        saveCurrentRecipe(false);
+                    }
+                    updateDuzzStorePreview(lastComputedMetrics.portionSalePrice);
 
                     const actionLabels = {
                         'whatsapp': 'Salvar no WhatsApp',
@@ -1651,6 +2153,7 @@
                             WhatsApp: phone,
                             Aceitou_Contato_Duzz: optedInContact ? 'SIM (Pediu contato)' : 'NÃO (Apenas ferramenta)',
                             Receita_Personalizada: userEditedRecipe ? 'SIM (Editou receita/insumos)' : 'NÃO (Preset/Exemplo padrão)',
+                            Total_Receitas_Salvas: savedRecipes.length,
                             Acao_Executada: actionLabel,
                             Produto: recipeName,
                             Rendimento: `${yieldCount} porção(ões)`,
@@ -1675,7 +2178,8 @@
                             'product_name': recipeName,
                             'has_phone': true,
                             'opted_in_contact': optedInContact,
-                            'custom_recipe': userEditedRecipe
+                            'custom_recipe': userEditedRecipe,
+                            'saved_recipes_count': savedRecipes.length
                         });
                     }
                     if (typeof fbq === 'function') fbq('track', 'Lead');
@@ -1689,6 +2193,21 @@
                 });
             }
 
+            loadSavedRecipes();
+            if (savedRecipes.length > 0) {
+                const latest = savedRecipes[0];
+                currentRecipeId = latest.id;
+                userEditedRecipe = true;
+                if (recipeNameInput) recipeNameInput.value = latest.name;
+                recipeYield.value = latest.yield || 1;
+                inputIndirect.value = (parseFloat(latest.indirectCost) || 0).toFixed(2);
+                inputMargin.value = latest.margin ?? 50;
+                inputFee.value = latest.fee ?? 5;
+                insumos = JSON.parse(JSON.stringify(latest.insumos || []));
+            }
+            updateSaveButtonLabel();
+            setRecipeEditorOpen(savedRecipes.length === 0);
+            renderSavedRecipesPanel();
             renderTable();
             calculate();
 
@@ -1775,10 +2294,17 @@
 
                     // Deep clone insumos
                     insumos = JSON.parse(JSON.stringify(data.insumos));
+                    currentRecipeId = null;
                     userEditedRecipe = false;
 
+                    updateSaveButtonLabel();
+                    setRecipeEditorOpen(true);
+                    renderSavedRecipesPanel();
                     renderTable();
                     calculate();
+
+                    const presetsAccordion = document.getElementById('presets-accordion');
+                    if (presetsAccordion) presetsAccordion.open = false;
 
                     // Scroll smooth to top of calculator
                     document.getElementById('printable-ficha').scrollIntoView({ behavior: 'smooth' });
