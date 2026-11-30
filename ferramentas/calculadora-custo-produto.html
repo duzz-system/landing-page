@@ -205,6 +205,15 @@
             box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
         }
 
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         /* Printable Ficha Técnica Styling */
         @media print {
             body * {
@@ -360,7 +369,7 @@
     </header>
 
     <!-- MAIN APP CONTAINER -->
-    <main class="py-12 container mx-auto px-6 max-w-6xl">
+    <main class="py-8 sm:py-12 container mx-auto px-3 sm:px-6 max-w-6xl">
         <!-- BARRA EXPANSÍVEL DE MODELOS PRONTOS DE PRECIFICAÇÃO (SEO + 1-CLIQUE) -->
         <details id="presets-accordion"
             class="group mb-4 bg-gradient-to-r from-orange-600 via-amber-600 to-orange-500 text-white rounded-2xl shadow-md no-print overflow-hidden">
@@ -449,7 +458,8 @@
             </div>
         </div>
 
-        <div id="printable-ficha" class="bg-white rounded-3xl border border-gray-200 shadow-xl p-6 sm:p-10 space-y-6">
+        <div id="printable-ficha"
+            class="bg-white rounded-2xl sm:rounded-3xl border border-gray-200 shadow-xl p-4 sm:p-10 space-y-6">
 
             <!-- EDITOR EXPANSÍVEL DA FICHA TÉCNICA -->
             <details id="recipe-editor-accordion" class="group" open>
@@ -643,10 +653,11 @@
             </div>
 
             <!-- DUZZ STORE REALISTIC PREVIEW SIMULATOR -->
-            <div id="duzz-store-preview-section" class="mt-10 pt-6 border-t border-gray-100 scroll-mt-24 no-print">
+            <div id="duzz-store-preview-section"
+                class="mt-8 sm:mt-10 pt-5 sm:pt-6 border-t border-gray-100 scroll-mt-24 no-print">
                 <!-- Outer Presentation Stage (Distinct device/browser frame container) -->
                 <div id="duzz-store-stage"
-                    class="bg-slate-100/80 rounded-3xl p-5 sm:p-7 border border-slate-300 shadow-sm transition-all duration-500">
+                    class="bg-slate-100/80 rounded-2xl sm:rounded-3xl p-3 sm:p-7 border border-slate-300 shadow-sm transition-all duration-500">
 
                     <!-- Header of the Stage -->
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -661,7 +672,7 @@
                             <p class="text-xs text-gray-600 mt-0.5">
                                 O catálogo virtual (<code
                                     class="bg-white text-brand-blue font-bold px-1.5 py-0.5 rounded border border-gray-200 font-mono">sualoja.duzz.store</code>)
-                                é gerado pelo Duzz Store com sincronização de estoque e pedidos no WhatsApp.
+                                é gerado pelo sistema Duzz com sincronização de estoque e pedidos no WhatsApp.
                             </p>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2 flex-shrink-0 w-full sm:w-auto">
@@ -686,8 +697,8 @@
                     <div class="rounded-2xl overflow-hidden border border-slate-300 shadow-md">
                         <!-- Browser Window Chrome (MacOS/Chrome style top bar) -->
                         <div
-                            class="bg-slate-800 px-4 py-2.5 text-slate-300 flex items-center gap-3 border-b border-slate-700">
-                            <div class="flex gap-1.5 flex-shrink-0">
+                            class="bg-slate-800 px-3 sm:px-4 py-2 sm:py-2.5 text-slate-300 flex items-center gap-2 sm:gap-3 border-b border-slate-700">
+                            <div class="hidden sm:flex gap-1.5 flex-shrink-0">
                                 <span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span>
                                 <span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span>
                                 <span class="w-3 h-3 rounded-full bg-green-400 inline-block"></span>
@@ -695,62 +706,65 @@
 
                             <!-- Active Browser Tab -->
                             <div
-                                class="hidden sm:flex items-center gap-2 bg-slate-700 text-white text-xs px-3 py-1.5 rounded-t-lg border-t border-x border-slate-600 max-w-[220px] truncate flex-shrink-0">
+                                class="hidden md:flex items-center gap-2 bg-slate-700 text-white text-xs px-3 py-1.5 rounded-t-lg border-t border-x border-slate-600 max-w-[220px] truncate flex-shrink-0">
                                 <span class="text-amber-400">🛍️</span>
                                 <span class="truncate font-medium">Sua Loja Virtual • Catálogo</span>
                             </div>
 
                             <!-- Browser Address Bar -->
                             <div
-                                class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 flex items-center gap-2 text-slate-300 font-mono text-[11px] sm:text-xs">
-                                <i class="bi bi-lock-fill text-emerald-400 text-xs flex-shrink-0"></i>
-                                <span class="text-slate-400">https://</span>
-                                <span id="preview-store-slug" class="text-emerald-400 font-bold">sua-loja</span>
-                                <span class="text-slate-200">.duzz.store</span>
+                                class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-lg px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5 text-slate-300 font-mono text-[11px] sm:text-xs overflow-hidden">
+                                <i class="bi bi-lock-fill text-emerald-400 text-[11px] flex-shrink-0"></i>
+                                <span class="truncate whitespace-nowrap">
+                                    <span class="text-slate-400">https://</span><span id="preview-store-slug"
+                                        class="text-emerald-400 font-bold">sua-loja</span><span
+                                        class="text-slate-200">.duzz.store</span>
+                                </span>
                                 <span
-                                    class="ml-auto text-[10px] text-emerald-400 font-sans font-bold bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800 hidden md:inline-block">Site
+                                    class="ml-auto text-[10px] text-emerald-400 font-sans font-bold bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800 hidden md:inline-block flex-shrink-0">Site
                                     do Cliente Ativo</span>
                             </div>
                         </div>
 
                         <!-- WEBSITE BODY (Simulating the Customer's Storefront) -->
-                        <div class="bg-white p-4 sm:p-6 space-y-4">
+                        <div class="bg-white p-3 sm:p-6 space-y-3.5 sm:space-y-4">
                             <!-- Store Top Announcement Bar -->
                             <div
-                                class="bg-emerald-50 text-emerald-900 text-xs py-2 px-4 rounded-xl border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                                <span class="flex items-center gap-1.5 font-medium">
-                                    <span>🛵</span> Entregas e Retiradas no Balcão • Pedidos recebidos direto no
-                                    WhatsApp
+                                class="bg-emerald-50 text-emerald-900 text-[11px] sm:text-xs py-2 px-3 sm:px-4 rounded-xl border border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+                                <span class="flex items-center gap-1.5 font-medium leading-snug">
+                                    <span class="flex-shrink-0">🛵</span>
+                                    <span>Entregas e Retiradas • Pedidos no WhatsApp</span>
                                 </span>
                                 <span
-                                    class="bg-emerald-600 text-white font-extrabold text-[10px] uppercase px-2 py-0.5 rounded-md self-start sm:self-auto">
+                                    class="bg-emerald-600 text-white font-extrabold text-[10px] uppercase px-2 py-0.5 rounded-md flex-shrink-0">
                                     Loja Aberta
                                 </span>
                             </div>
 
                             <!-- Store Header -->
-                            <div class="flex items-center justify-between pb-3 border-b border-gray-100">
-                                <div class="flex items-center gap-3">
+                            <div class="flex items-center justify-between gap-2.5 pb-3 border-b border-gray-100">
+                                <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                                     <div
-                                        class="w-10 h-10 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shadow-sm">
+                                        class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 text-white font-black text-xs sm:text-sm flex items-center justify-center shadow-sm flex-shrink-0">
                                         DS
                                     </div>
-                                    <div>
-                                        <div class="text-sm font-extrabold text-gray-900 flex items-center gap-1.5">
-                                            <span id="preview-store-name">Sua Loja Virtual</span>
-                                            <i class="bi bi-patch-check-fill text-blue-600 text-xs"
+                                    <div class="min-w-0 flex-1">
+                                        <div
+                                            class="text-sm font-extrabold text-gray-900 flex items-center gap-1 min-w-0">
+                                            <span id="preview-store-name" class="truncate">Sua Loja Virtual</span>
+                                            <i class="bi bi-patch-check-fill text-blue-600 text-xs flex-shrink-0"
                                                 title="Verificado"></i>
                                         </div>
-                                        <p class="text-[11px] text-gray-500">Catálogo Digital Oficial</p>
+                                        <p class="text-[11px] text-gray-500 truncate">Catálogo Digital Oficial</p>
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center flex-shrink-0">
                                     <span
-                                        class="bg-gray-100 text-gray-700 px-3 py-1.5 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 shadow-sm">
+                                        class="bg-gray-100 text-gray-700 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border border-gray-200 flex items-center gap-1.5 shadow-sm">
                                         <i class="bi bi-bag"></i>
                                         <span class="hidden sm:inline">Sacola</span>
                                         <span id="preview-bag-count"
-                                            class="bg-emerald-600 text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">1</span>
+                                            class="bg-emerald-600 text-white text-[10px] font-black rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center">0</span>
                                     </span>
                                 </div>
                             </div>
@@ -1697,7 +1711,7 @@
                         name: currentName,
                         yield: currentYield,
                         price: currentPrice,
-                        badge: savedRecipes.length > 0 ? 'Em edição agora' : 'Item Calculado na Ficha Técnica',
+                        badge: savedRecipes.length > 0 ? 'Editando' : 'Ficha Técnica',
                         isActive: true
                     });
                 }
@@ -1709,7 +1723,7 @@
                         name: isEditingThis ? currentName : rec.name,
                         yield: isEditingThis ? currentYield : (rec.yield || 1),
                         price: isEditingThis ? currentPrice : (rec.portionSalePrice || 0),
-                        badge: isEditingThis ? 'Editando agora' : 'Salvo no seu catálogo',
+                        badge: isEditingThis ? 'Editando' : 'No catálogo',
                         isActive: isEditingThis
                     });
                 });
@@ -1724,8 +1738,8 @@
                 const previewListEl = document.getElementById('preview-products-list');
                 if (previewListEl) {
                     previewListEl.className = catalogItems.length > 1
-                        ? 'grid grid-cols-1 md:grid-cols-2 gap-3.5'
-                        : 'grid grid-cols-1 gap-3.5';
+                        ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+                        : 'grid grid-cols-1 gap-3';
 
                     previewListEl.innerHTML = catalogItems.map(item => {
                         const badgeClass = item.isActive
@@ -1735,35 +1749,38 @@
                             ? 'border-amber-200 bg-slate-50'
                             : 'border-slate-200 bg-slate-50';
                         const qtyInCart = previewCart[item.key] ? previewCart[item.key].qty : 0;
+                        const yieldNum = parseInt(item.yield, 10) || 1;
+                        const yieldLabel = yieldNum === 1 ? '1 porção' : `${yieldNum} porções`;
 
                         return `
-                            <div class="rounded-2xl border p-4 flex flex-col justify-between gap-3 ${cardBorder}">
-                                <div class="flex items-start gap-3.5">
-                                    <div class="w-14 h-14 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-2xl text-orange-500 flex-shrink-0 shadow-sm">
+                            <div class="rounded-2xl border p-3 sm:p-4 flex flex-col justify-between gap-2.5 sm:gap-3 ${cardBorder}">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-xl sm:text-2xl text-orange-500 flex-shrink-0 shadow-sm">
                                         <i class="bi bi-box2-heart-fill"></i>
                                     </div>
                                     <div class="min-w-0 flex-1">
-                                        <span class="inline-block ${badgeClass} text-[10px] font-bold uppercase px-2 py-0.5 rounded mb-1">
+                                        <span class="inline-block ${badgeClass} text-[10px] font-bold uppercase px-2 py-0.5 rounded mb-1 whitespace-nowrap">
                                             ${escapeHtml(item.badge)}
                                         </span>
-                                        <h4 class="text-sm sm:text-base font-black text-gray-900 leading-snug truncate">
+                                        <h4 class="text-sm sm:text-base font-black text-gray-900 leading-tight truncate">
                                             ${escapeHtml(item.name)}
                                         </h4>
-                                        <p class="text-[11px] text-gray-500 mt-0.5">
-                                            Rendimento: ${escapeHtml(item.yield)} porção(ões) • Insumos padronizados
+                                        <p class="text-[11px] text-gray-500 mt-0.5 truncate">
+                                            Rendimento: ${escapeHtml(yieldLabel)}
                                         </p>
                                     </div>
                                 </div>
-                                <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-200/70">
-                                    <div>
-                                        <span class="text-[10px] text-gray-500 block font-medium">Preço na sua loja</span>
-                                        <span class="text-lg font-black text-emerald-600">${formatBRL(item.price)}</span>
+                                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                                    <div class="min-w-0">
+                                        <span class="text-[10px] text-gray-500 block font-medium leading-tight">Preço na loja</span>
+                                        <span class="text-base sm:text-lg font-black text-emerald-600 whitespace-nowrap">${formatBRL(item.price)}</span>
                                     </div>
                                     <button type="button" data-add-preview-cart="${escapeHtml(item.key)}"
                                         data-item-name="${escapeHtml(item.name)}" data-item-price="${item.price}"
-                                        class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                                        class="inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-[11px] sm:text-xs px-3 sm:px-3.5 py-2 rounded-xl shadow-sm transition cursor-pointer whitespace-nowrap flex-shrink-0">
                                         <i class="bi bi-plus-circle"></i>
-                                        <span>${qtyInCart > 0 ? `Na sacola (${qtyInCart})` : 'Adicionar à Sacola'}</span>
+                                        <span class="sm:hidden">${qtyInCart > 0 ? `Sacola (${qtyInCart})` : 'Adicionar'}</span>
+                                        <span class="hidden sm:inline">${qtyInCart > 0 ? `Na sacola (${qtyInCart})` : 'Adicionar à Sacola'}</span>
                                     </button>
                                 </div>
                             </div>
