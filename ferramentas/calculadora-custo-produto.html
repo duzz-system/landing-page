@@ -577,13 +577,20 @@
                                 é gerado pelo Duzz Store com sincronização de estoque e pedidos no WhatsApp.
                             </p>
                         </div>
-                        <div class="flex-shrink-0">
+                        <div class="flex flex-col sm:flex-row gap-2 flex-shrink-0 w-full sm:w-auto">
                             <a href="https://app.duzzsystem.com.br/onboarding?plan=basico&nicho=gastronomia&feature=catalogo"
                                 target="_blank" id="duzz-store-cta-top"
                                 onclick="gtag('event', 'click_cta', { 'button_location': 'duzz_store_preview_top', 'button_name': 'Testar Duzz com Catálogo', 'tool_name': 'calculadora_custo_produto' }); if (typeof fbq === 'function') fbq('track', 'Lead');"
                                 class="inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-blue-700 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow-md transition transform hover:-translate-y-0.5 w-full sm:w-auto">
                                 <i class="bi bi-rocket-takeoff-fill"></i>
                                 <span>Testar Duzz 7 Dias Grátis</span>
+                            </a>
+                            <a href="https://api.whatsapp.com/send?phone=5538998588893&text=Ol%C3%A1!%20Usei%20a%20calculadora%20de%20ficha%20t%C3%A9cnica%20e%20quero%20ver%20como%20ter%20esse%20site%20de%20vendas%20%2B%20baixa%20autom%C3%A1tica%20de%20insumos%20no%20meu%20neg%C3%B3cio."
+                                target="_blank" id="duzz-store-wa-cta"
+                                onclick="gtag('event', 'click_cta', { 'button_location': 'duzz_store_preview_whatsapp', 'button_name': 'Quero esse Site no WhatsApp', 'tool_name': 'calculadora_custo_produto' }); if (typeof fbq === 'function') fbq('track', 'Contact');"
+                                class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-4 py-3 rounded-xl shadow-md transition transform hover:-translate-y-0.5 w-full sm:w-auto">
+                                <i class="bi bi-whatsapp text-sm"></i>
+                                <span>Quero esse Site</span>
                             </a>
                         </div>
                     </div>
@@ -1119,6 +1126,16 @@
                         receber o resumo e liberar a ação.</span>
                 </div>
 
+                <label
+                    class="flex items-start gap-2.5 p-3 rounded-xl bg-blue-50/70 border border-blue-100 cursor-pointer hover:bg-blue-50 transition">
+                    <input type="checkbox" id="wa-lead-optin" checked
+                        class="mt-0.5 w-4 h-4 rounded border-gray-300 text-brand-blue focus:ring-brand-blue cursor-pointer flex-shrink-0">
+                    <span class="text-[11px] text-gray-700 leading-snug">
+                        Quero ver no WhatsApp como ter <strong>meu próprio site de vendas</strong> e
+                        <strong>automatizar minha precificação e estoque</strong>.
+                    </span>
+                </label>
+
                 <button type="submit" id="wa-lead-submit-btn"
                     class="w-full py-3.5 px-6 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm rounded-xl transition shadow-lg flex items-center justify-center gap-2">
                     <i id="lead-modal-btn-icon" class="bi bi-send-fill text-xs"></i>
@@ -1127,7 +1144,7 @@
             </form>
 
             <p class="text-[10px] text-gray-400 text-center mt-3">
-                🔒 Seus dados estão seguros. Não enviamos spam.
+                🔒 Seus dados estão seguros e você escolhe se deseja receber contato. Sem spam.
             </p>
         </div>
     </div>
@@ -1172,6 +1189,7 @@
             }
 
             // Default initial items
+            let userEditedRecipe = false;
             let insumos = [
                 { name: 'Farinha de Trigo', packagePrice: 20.00, packageQty: 5, packageUnit: 'kg', recipeQty: 500, recipeUnit: 'g' },
                 { name: 'Chocolate em Pó', packagePrice: 35.00, packageQty: 1, packageUnit: 'kg', recipeQty: 200, recipeUnit: 'g' },
@@ -1180,6 +1198,7 @@
             ];
 
             addBtn.addEventListener('click', () => {
+                userEditedRecipe = true;
                 insumos.push({ name: 'Novo Insumo', packagePrice: 10.00, packageQty: 1, packageUnit: 'kg', recipeQty: 100, recipeUnit: 'g' });
                 renderTable();
                 calculate();
@@ -1242,6 +1261,7 @@
                 // Attach listeners without full table re-render on input
                 tableBody.querySelectorAll('input, select').forEach(el => {
                     el.addEventListener('input', (e) => {
+                        userEditedRecipe = true;
                         const idx = parseInt(e.target.getAttribute('data-index'), 10);
                         const field = e.target.getAttribute('data-field');
                         let val = e.target.value;
@@ -1265,6 +1285,7 @@
 
                 tableBody.querySelectorAll('.remove-btn').forEach(btn => {
                     btn.addEventListener('click', (e) => {
+                        userEditedRecipe = true;
                         const idx = parseInt(e.currentTarget.getAttribute('data-index'), 10);
                         insumos.splice(idx, 1);
                         renderTable();
@@ -1274,7 +1295,10 @@
             }
 
             [recipeYield, inputIndirect, inputMargin, inputFee, document.getElementById('recipe-name')].filter(Boolean).forEach(el => {
-                el.addEventListener('input', calculate);
+                el.addEventListener('input', () => {
+                    userEditedRecipe = true;
+                    calculate();
+                });
             });
 
             function calculate() {
@@ -1321,6 +1345,12 @@
                 if (previewTitle) previewTitle.textContent = recipeName;
                 if (previewPrice) previewPrice.textContent = formatBRL(portionSalePrice || 0);
                 if (previewDesc) previewDesc.textContent = `Rendimento: ${yieldCount} porção(ões) • Insumos padronizados no sistema`;
+
+                const duzzStoreWaCta = document.getElementById('duzz-store-wa-cta');
+                if (duzzStoreWaCta) {
+                    const inboundMsg = `Olá! Usei a calculadora de ficha técnica (${recipeName}) e quero ver como ter esse site de vendas + baixa automática de insumos no meu negócio.`;
+                    duzzStoreWaCta.href = `https://api.whatsapp.com/send?phone=5538998588893&text=${encodeURIComponent(inboundMsg)}`;
+                }
             }
 
             function formatBRL(val) {
@@ -1390,6 +1420,7 @@
             const waLeadForm = document.getElementById('wa-lead-form');
             const waLeadName = document.getElementById('wa-lead-name');
             const waLeadPhone = document.getElementById('wa-lead-phone');
+            const waLeadOptin = document.getElementById('wa-lead-optin');
             const waModalRecipeName = document.getElementById('wa-modal-recipe-name');
             const waModalCost = document.getElementById('wa-modal-cost');
             const waModalPrice = document.getElementById('wa-modal-price');
@@ -1511,7 +1542,7 @@
                     msg += `🥗 *Ingredientes Principais:*\n${insumosList}`;
                     msg += `-----------------------------------\n`;
                     msg += `✨ _Calculado gratuitamente na Calculadora Duzz System_\n`;
-                    msg += `👉 _Automatize sua ficha técnica e estoque: https://duzzsystem.com.br_`;
+                    msg += `👉 _Baixe esses insumos do estoque automaticamente e venda no seu próprio site (Duzz Store): https://app.duzzsystem.com.br/onboarding_`;
 
                     const waUrl = cleanPhone.length >= 10
                         ? `https://api.whatsapp.com/send?phone=55${cleanPhone}&text=${encodeURIComponent(msg)}`
@@ -1601,6 +1632,16 @@
                     const origText = waLeadSubmitText ? waLeadSubmitText.textContent : 'Confirmar';
                     if (waLeadSubmitText) waLeadSubmitText.textContent = 'Processando...';
 
+                    const optedInContact = waLeadOptin ? waLeadOptin.checked : false;
+                    let subjectTag = '⚪ [EXEMPLO/PRESET]';
+                    if (optedInContact && userEditedRecipe) {
+                        subjectTag = '🔥 [PEDIU CONTATO + RECEITA PRÓPRIA]';
+                    } else if (optedInContact) {
+                        subjectTag = '🔥 [PEDIU CONTATO]';
+                    } else if (userEditedRecipe) {
+                        subjectTag = '🟡 [RECEITA PRÓPRIA]';
+                    }
+
                     // Envio para formsubmit.co em background
                     fetch('https://formsubmit.co/ajax/duzzsystem@gmail.com', {
                         method: 'POST',
@@ -1608,6 +1649,8 @@
                         body: JSON.stringify({
                             Nome: name,
                             WhatsApp: phone,
+                            Aceitou_Contato_Duzz: optedInContact ? 'SIM (Pediu contato)' : 'NÃO (Apenas ferramenta)',
+                            Receita_Personalizada: userEditedRecipe ? 'SIM (Editou receita/insumos)' : 'NÃO (Preset/Exemplo padrão)',
                             Acao_Executada: actionLabel,
                             Produto: recipeName,
                             Rendimento: `${yieldCount} porção(ões)`,
@@ -1618,7 +1661,7 @@
                             Qtd_Insumos: insumos.length,
                             Detalhes_Insumos: insumosList,
                             Origem: '/ferramentas/calculadora-custo-produto.html',
-                            _subject: `🔥 Lead Ficha Técnica [${actionLabel}]: ${recipeName} (${name})`
+                            _subject: `${subjectTag} Ficha Técnica [${actionLabel}]: ${recipeName} (${name})`
                         })
                     }).catch(() => { });
 
@@ -1630,7 +1673,9 @@
                             'tool_name': 'calculadora_custo_produto',
                             'action_type': currentLeadAction,
                             'product_name': recipeName,
-                            'has_phone': true
+                            'has_phone': true,
+                            'opted_in_contact': optedInContact,
+                            'custom_recipe': userEditedRecipe
                         });
                     }
                     if (typeof fbq === 'function') fbq('track', 'Lead');
@@ -1730,6 +1775,7 @@
 
                     // Deep clone insumos
                     insumos = JSON.parse(JSON.stringify(data.insumos));
+                    userEditedRecipe = false;
 
                     renderTable();
                     calculate();
