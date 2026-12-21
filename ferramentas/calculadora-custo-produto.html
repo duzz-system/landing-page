@@ -696,16 +696,17 @@
                             <p class="text-xs text-gray-600 mt-0.5">
                                 O catálogo virtual (<code
                                     class="bg-white text-brand-blue font-bold px-1.5 py-0.5 rounded border border-gray-200 font-mono">sualoja.duzz.store</code>)
-                                é gerado pelo sistema Duzz com sincronização de estoque e pedidos no WhatsApp.
+                                é gerado pelo sistema Duzz com sincronização de estoque, pedidos no WhatsApp e
+                                <strong>geração de fotos, banners e stories de cupom com a duxIA</strong>.
                             </p>
                         </div>
                         <div class="flex flex-col sm:flex-row gap-2 flex-shrink-0 w-full sm:w-auto">
-                            <a href="https://app.duzzsystem.com.br/onboarding?plan=basico&nicho=gastronomia&feature=catalogo"
+                            <a href="https://app.duzzsystem.com.br/onboarding?plan=duzz_ia&nicho=gastronomia&feature=catalogo"
                                 target="_blank" id="duzz-store-cta-top"
-                                onclick="gtag('event', 'click_cta', { 'button_location': 'duzz_store_preview_top', 'button_name': 'Testar Duzz com Catálogo', 'tool_name': 'calculadora_custo_produto' }); if (typeof fbq === 'function') fbq('track', 'Lead');"
+                                onclick="gtag('event', 'click_cta', { 'button_location': 'duzz_store_preview_top', 'button_name': 'Testar Duzz IA com Catálogo', 'tool_name': 'calculadora_custo_produto' }); if (typeof fbq === 'function') fbq('track', 'Lead');"
                                 class="inline-flex items-center justify-center gap-2 bg-brand-blue hover:bg-blue-700 text-white font-extrabold text-xs px-5 py-3 rounded-xl shadow-md transition transform hover:-translate-y-0.5 w-full sm:w-auto">
                                 <i class="bi bi-rocket-takeoff-fill"></i>
-                                <span>Testar Duzz 7 Dias Grátis</span>
+                                <span>Testar 15 Dias Grátis</span>
                             </a>
                             <a href="https://api.whatsapp.com/send?phone=5538998588893&text=Ol%C3%A1!%20Usei%20a%20calculadora%20de%20ficha%20t%C3%A9cnica%20e%20quero%20ver%20como%20ter%20esse%20site%20de%20vendas%20%2B%20baixa%20autom%C3%A1tica%20de%20insumos%20no%20meu%20neg%C3%B3cio."
                                 target="_blank" id="duzz-store-wa-cta"
@@ -1102,22 +1103,26 @@
                 <div class="lg:w-2/3 space-y-2 text-center lg:text-left">
                     <span
                         class="bg-emerald-500/20 text-emerald-300 font-bold text-xs uppercase px-3 py-1 rounded-full border border-emerald-500/30 inline-block">
-                        Ficha Técnica, Doses & Múltiplos Formatos de Venda
+                        Ficha Técnica, Catálogo Online & Artes com duxIA
                     </span>
                     <h3 class="text-xl lg:text-2xl font-extrabold text-white">
-                        Controle insumos, doses fracionadas e vendas no Duzz System
+                        Precifique, publique no Catálogo e gere artes prontas com a duxIA
                     </h3>
                     <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                        Chega de planilhas manuais para calcular o custo dos seus pratos, doses ou produtos. Tenha
-                        múltiplos formatos de venda (fardos, garrafas, porções e doses), baixa automática no estoque e
-                        PDV ágil na mesma plataforma.
+                        Além da baixa automática de insumos e doses no estoque, o <strong>Duzz System</strong> publica seus
+                        pratos e serviços no Catálogo Duzz Store e usa a <strong>duxIA</strong> para aprimorar fotos e
+                        gerar posts e stories de cupom com o link da sua loja — sem precisar de ChatGPT ou Canva.
                     </p>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
-                    <a href="https://app.duzzsystem.com.br/onboarding" target="_blank"
-                        onclick="gtag('event', 'click_cta', { 'button_location': 'recipe_tool_banner', 'button_name': 'Testar Duzz 7 Dias Grátis' }); fbq('track', 'Lead');"
+                <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+                    <a href="/catalogo.html"
+                        class="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-xl transition border border-white/20 text-center whitespace-nowrap">
+                        Ver Catálogo Online
+                    </a>
+                    <a href="https://app.duzzsystem.com.br/onboarding?plan=duzz_ia" target="_blank"
+                        onclick="gtag('event', 'click_cta', { 'button_location': 'recipe_tool_banner', 'button_name': 'Testar Plano Duzz IA 15 Dias' }); fbq('track', 'Lead');"
                         class="px-8 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-black text-xs sm:text-sm rounded-xl transition shadow-lg text-center whitespace-nowrap">
-                        Testar Duzz 7 Dias Grátis <i class="bi bi-arrow-right"></i>
+                        Testar 15 Dias Grátis <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
             </div>
