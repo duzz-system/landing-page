@@ -1329,11 +1329,18 @@
                 { name: 'Ovos', packagePrice: 18.00, packageQty: 30, packageUnit: 'un', recipeQty: 4, recipeUnit: 'un' }
             ];
 
+            function trackCalcEvent(eventName, params = {}) {
+                if (typeof gtag === 'function') {
+                    gtag('event', eventName, params);
+                }
+            }
+
             addBtn.addEventListener('click', () => {
                 userEditedRecipe = true;
                 insumos.push({ name: 'Novo Insumo', packagePrice: 10.00, packageQty: 1, packageUnit: 'kg', recipeQty: 100, recipeUnit: 'g' });
                 renderTable();
                 calculate();
+                trackCalcEvent('calc_add_ingredient', { ingredients_count: insumos.length });
             });
 
             function renderTable() {
@@ -1899,9 +1906,11 @@
 
             if (saveRecipeBtn) {
                 saveRecipeBtn.addEventListener('click', () => {
+                    const isUpdate = Boolean(currentRecipeId);
                     saveCurrentRecipe(true);
                     setRecipeEditorOpen(false);
                     focusDuzzStorePreview(true);
+                    trackCalcEvent('calc_save_recipe', { is_update: isUpdate, ingredients_count: insumos.length });
                 });
             }
             if (newRecipeBtn) {
@@ -2009,6 +2018,7 @@
             function openModal(action = 'whatsapp') {
                 if (!waModal) return;
                 currentLeadAction = action;
+                trackCalcEvent('calc_open_lead_modal', { action });
 
                 const recipeName = recipeNameInput && recipeNameInput.value.trim() ? recipeNameInput.value.trim() : 'Ficha Técnica';
                 const portionCost = document.getElementById('res-portion-cost').textContent;
@@ -2372,6 +2382,7 @@
                     renderSavedRecipesPanel();
                     renderTable();
                     calculate();
+                    trackCalcEvent('calc_load_preset', { preset_key: presetKey });
 
                     const presetsAccordion = document.getElementById('presets-accordion');
                     if (presetsAccordion) presetsAccordion.open = false;
